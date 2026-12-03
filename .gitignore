@@ -221,3 +221,16 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Raw & processed datasets (never commit PII)
+data/
+*.csv
+*.parquet
+*.xlsx
+
+# Experiment logs, models, and secrets
+mlruns/
+*.pt
+*.onnx
+.env
+.venv/
