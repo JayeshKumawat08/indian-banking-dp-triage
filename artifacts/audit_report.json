@@ -1,0 +1,55 @@
+{
+  "raw_dir": "E:\\VIT Projects\\Ds NEW\\indian-banking-dp-triage\\data\\raw",
+  "total_rows": 639430,
+  "null_or_empty_reviews": 15,
+  "duplicate_rows_removed_exact_normalized": 357703,
+  "bank_counts": {
+    "Bank of Baroda Plus": 65000,
+    "Indian Bank": 65000,
+    "SBI": 65000,
+    "UCO Bank": 65000,
+    "Union Bank": 65000,
+    "Federal Bank": 65000,
+    "IDFC FIRST Bank": 65000,
+    "IndusInd Bank": 65000,
+    "Bank of India": 47764,
+    "Central Bank of India": 44212,
+    "Indian Overseas Bank": 19563,
+    "City Union Bank": 6164,
+    "Bandhan Bank": 1727
+  },
+  "sector_counts": {
+    "Government": 436539,
+    "Private": 202891
+  },
+  "rating_distribution": {
+    "1": 171029,
+    "2": 17905,
+    "3": 21259,
+    "4": 51215,
+    "5": 378022
+  },
+  "script_breakdown": {
+    "contains_devanagari": 4166,
+    "latin_only": 635264
+  },
+  "date_range": {
+    "min": "2015-10-22 08:53:44+00:00",
+    "max": "2026-07-26 02:07:45+00:00",
+    "unparseable": 0
+  },
+  "reviews_per_year": {
+    "2015": 455,
+    "2016": 2673,
+    "2017": 2981,
+    "2018": 3479,
+    "2019": 7203,
+    "2020": 14008,
+    "2021": 15831,
+    "2022": 42268,
+    "2023": 30181,
+    "2024": 84074,
+    "2025": 256771,
+    "2026": 179506
+  }
+}
