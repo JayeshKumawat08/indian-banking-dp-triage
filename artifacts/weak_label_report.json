@@ -1,0 +1,191 @@
+{
+  "total_rows": 280712,
+  "class_distribution": {
+    "FIN_RISK": {
+      "count": 2557,
+      "pct": 0.91
+    },
+    "POSITIVE": {
+      "count": 111703,
+      "pct": 39.79
+    },
+    "TECH_RISK": {
+      "count": 50199,
+      "pct": 17.88
+    },
+    "UI_SERVICE": {
+      "count": 116253,
+      "pct": 41.41
+    }
+  },
+  "label_rule_source_counts": {
+    "fallback_high_rating": 111703,
+    "fallback_low_rating": 109918,
+    "fin_risk_rule": 2557,
+    "tech_risk_rule": 50199,
+    "ui_service_rule": 6335
+  },
+  "by_sector": {
+    "Government": {
+      "FIN_RISK": 1506,
+      "POSITIVE": 80097,
+      "TECH_RISK": 38104,
+      "UI_SERVICE": 87247
+    },
+    "Private": {
+      "FIN_RISK": 1051,
+      "POSITIVE": 31606,
+      "TECH_RISK": 12095,
+      "UI_SERVICE": 29006
+    }
+  },
+  "by_lang_slice": {
+    "devanagari_mixed": {
+      "FIN_RISK": 14,
+      "POSITIVE": 1406,
+      "TECH_RISK": 104,
+      "UI_SERVICE": 2174
+    },
+    "english_only": {
+      "FIN_RISK": 2353,
+      "POSITIVE": 108408,
+      "TECH_RISK": 48960,
+      "UI_SERVICE": 106174
+    },
+    "romanized_hinglish": {
+      "FIN_RISK": 190,
+      "POSITIVE": 1889,
+      "TECH_RISK": 1135,
+      "UI_SERVICE": 7905
+    }
+  },
+  "score_vs_weak_label": {
+    "FIN_RISK": {
+      "1": 2163,
+      "2": 142,
+      "3": 64,
+      "4": 58,
+      "5": 130
+    },
+    "POSITIVE": {
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 16192,
+      "5": 95511
+    },
+    "TECH_RISK": {
+      "1": 40264,
+      "2": 4081,
+      "3": 2580,
+      "4": 1371,
+      "5": 1903
+    },
+    "UI_SERVICE": {
+      "1": 96762,
+      "2": 9730,
+      "3": 9371,
+      "4": 75,
+      "5": 315
+    }
+  },
+  "top_15_triggers_per_class": {
+    "FIN_RISK": {
+      "fraud": 623,
+      "deducted": 527,
+      "debited": 446,
+      "scam": 161,
+      "refund": 153,
+      "transaction failed": 98,
+      "penalty": 72,
+      "cheating": 57,
+      "account freeze": 56,
+      "payment failed": 54,
+      "unauthorised": 40,
+      "account blocked": 31,
+      "paise kat": 24,
+      "unauthorized": 22,
+      "failed transaction": 21
+    },
+    "TECH_RISK": {
+      "not working": 15063,
+      "very slow": 4344,
+      "not opening": 3237,
+      "technical error": 2021,
+      "unable to login": 1990,
+      "doesn't work": 1749,
+      "bugs": 1529,
+      "not able to login": 1479,
+      "crashing": 1394,
+      "crashes": 1190,
+      "bug": 996,
+      "unable to open": 966,
+      "stuck": 952,
+      "after update": 912,
+      "can't login": 882
+    },
+    "UI_SERVICE": {
+      "rating_fallback": 109918,
+      "customer care": 1886,
+      "bekar": 1124,
+      "ghatiya": 1072,
+      "bakwas": 751,
+      "customer support": 637,
+      "no response": 511,
+      "helpline": 91,
+      "worst ui": 64,
+      "hard to use": 56,
+      "bad interface": 49,
+      "old version was better": 41,
+      "poor ui": 34,
+      "rude staff": 7,
+      "confusing ui": 6
+    }
+  },
+  "split_stratified_summary": {
+    "counts": {
+      "train": 238604,
+      "val": 42108
+    },
+    "class_proportions_pct": {
+      "train": {
+        "FIN_RISK": 0.91,
+        "POSITIVE": 39.79,
+        "TECH_RISK": 17.88,
+        "UI_SERVICE": 41.41
+      },
+      "val": {
+        "FIN_RISK": 0.91,
+        "POSITIVE": 39.79,
+        "TECH_RISK": 17.88,
+        "UI_SERVICE": 41.41
+      }
+    }
+  },
+  "split_temporal_summary": {
+    "cutoff_utc": "2026-01-26 00:57:48+00:00",
+    "max_date_utc": "2026-07-26 00:57:48+00:00",
+    "counts": {
+      "temporal_train": 218796,
+      "temporal_val": 61916
+    },
+    "class_proportions_pct": {
+      "temporal_train": {
+        "FIN_RISK": 0.9,
+        "POSITIVE": 40.51,
+        "TECH_RISK": 17.32,
+        "UI_SERVICE": 41.28
+      },
+      "temporal_val": {
+        "FIN_RISK": 0.97,
+        "POSITIVE": 37.27,
+        "TECH_RISK": 19.86,
+        "UI_SERVICE": 41.9
+      }
+    }
+  },
+  "inputs": {
+    "data": "data/processed/train_val_clean.parquet",
+    "rules": "configs/weak_label_rules.json"
+  }
+}
