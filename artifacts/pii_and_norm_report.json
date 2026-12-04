@@ -1,0 +1,18 @@
+{
+  "pii_counts_by_type": {
+    "EMAIL": 3,
+    "UPI_VPA": 2,
+    "UTR": 8,
+    "CARD_OR_ACC": 1,
+    "PHONE": 0
+  },
+  "reviews_with_at_least_one_pii": 13,
+  "total_reviews_processed": 280712,
+  "total_emojis_observed": 57944,
+  "language_slice_breakdown": {
+    "devanagari_mixed": 3698,
+    "romanized_hinglish": 11119,
+    "english_only": 265895
+  },
+  "audit_sample_size": 300
+}
