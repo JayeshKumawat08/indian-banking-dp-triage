@@ -39,49 +39,67 @@ def load_rules():
 
 
 def compile_patterns(rules):
-    fin_regex, fin_patterns = build_named_regex(rules["fin_risk_patterns"], escape_exact=True)
-    tech_regex, tech_patterns = build_named_regex(rules["tech_risk_patterns"], escape_exact=True)
+    fin_strong_regex, fin_strong_patterns = build_named_regex(
+        rules["fin_risk_strong_any_score"], escape_exact=True
+    )
+    fin_low_regex, fin_low_patterns = build_named_regex(
+        rules["fin_risk_low_score_only"], escape_exact=True
+    )
+    tech_any_regex, tech_any_patterns = build_named_regex(
+        rules["tech_risk_any_score"], escape_exact=True
+    )
+    tech_low_regex, tech_low_patterns = build_named_regex(
+        rules["tech_risk_low_score_only"], escape_exact=True
+    )
     gated = rules.get("score_gated_tech_patterns", [])
     gated_patterns = [g["pattern"] for g in gated]
     gated_regex, gated_list = build_named_regex(gated_patterns, escape_exact=False)
-    ui_regex, ui_patterns = build_named_regex(rules["ui_service_patterns"], escape_exact=False)
+    ui_regex, ui_patterns = build_named_regex(
+        rules["ui_service_patterns"], escape_exact=False
+    )
     guard_regex = re.compile(
         "|".join([r"\b" + re.escape(p) + r"\b" for p in rules["positive_negation_guards"]]),
         re.IGNORECASE
     )
-
-    strong_set = set(p.lower() for p in rules.get("strong_fin_loss_patterns", []))
+    local_negation_regex = re.compile(
+        rules.get("local_negation_guard_regex", r"(?!x)x"),
+        re.IGNORECASE
+    )
 
     return {
-        "fin_regex": fin_regex,
-        "fin_patterns": fin_patterns,
-        "tech_regex": tech_regex,
-        "tech_patterns": tech_patterns,
+        "fin_strong_regex": fin_strong_regex,
+        "fin_strong_patterns": fin_strong_patterns,
+        "fin_low_regex": fin_low_regex,
+        "fin_low_patterns": fin_low_patterns,
+        "tech_any_regex": tech_any_regex,
+        "tech_any_patterns": tech_any_patterns,
+        "tech_low_regex": tech_low_regex,
+        "tech_low_patterns": tech_low_patterns,
         "gated_regex": gated_regex,
         "gated_patterns": gated_list,
         "ui_regex": ui_regex,
         "ui_patterns": ui_patterns,
         "guard_regex": guard_regex,
-        "strong_fin_set": strong_set,
+        "local_negation_regex": local_negation_regex,
         "gated_max_score": {g["pattern"]: g["max_score"] for g in gated},
     }
 
 
-def is_multiword(trigger):
-    return " " in trigger or trigger.startswith("<") or trigger.startswith("emoji_")
-
-
 def classify_texts(haystack, scores, compiled):
-    fin_regex = compiled["fin_regex"]
-    fin_patterns = compiled["fin_patterns"]
-    tech_regex = compiled["tech_regex"]
-    tech_patterns = compiled["tech_patterns"]
+    fin_strong_regex = compiled["fin_strong_regex"]
+    fin_strong_patterns = compiled["fin_strong_patterns"]
+    fin_low_regex = compiled["fin_low_regex"]
+    fin_low_patterns = compiled["fin_low_patterns"]
+    tech_any_regex = compiled["tech_any_regex"]
+    tech_any_patterns = compiled["tech_any_patterns"]
+    tech_low_regex = compiled["tech_low_regex"]
+    tech_low_patterns = compiled["tech_low_patterns"]
     gated_regex = compiled["gated_regex"]
     gated_list = compiled["gated_patterns"]
     ui_regex = compiled["ui_regex"]
     ui_patterns = compiled["ui_patterns"]
     guard_regex = compiled["guard_regex"]
-    strong_fin = compiled["strong_fin_set"]
+    local_negation_regex = compiled["local_negation_regex"]
     gated_max = compiled["gated_max_score"]
 
     labels = []
@@ -89,46 +107,74 @@ def classify_texts(haystack, scores, compiled):
     triggers = []
 
     for txt, sc in zip(haystack, scores):
-        fm = fin_regex.search(txt)
-        ft = fin_patterns[int(fm.lastgroup[1:])] if fm else None
+        # Local negation check function
+        def has_local_negation(match):
+            if not match:
+                return False
+            start = match.start()
+            if start < 20:
+                return False
+            window = txt[start - 20:start]
+            return local_negation_regex.search(window) is not None
 
-        tm = tech_regex.search(txt)
-        tt = tech_patterns[int(tm.lastgroup[1:])] if tm else None
+        # FIN_RISK strong (any score)
+        fm = fin_strong_regex.search(txt)
+        ft = fin_strong_patterns[int(fm.lastgroup[1:])] if fm else None
+        if ft and has_local_negation(fm):
+            ft = None
 
+        # FIN_RISK low-score only
+        flm = fin_low_regex.search(txt)
+        flt = fin_low_patterns[int(flm.lastgroup[1:])] if flm else None
+        if flt and (sc > 3 or has_local_negation(flm)):
+            flt = None
+
+        # TECH_RISK any-score
+        tam = tech_any_regex.search(txt)
+        tat = tech_any_patterns[int(tam.lastgroup[1:])] if tam else None
+        if tat and has_local_negation(tam):
+            tat = None
+
+        # TECH_RISK low-score only
+        tlm = tech_low_regex.search(txt)
+        tlt = tech_low_patterns[int(tlm.lastgroup[1:])] if tlm else None
+        if tlt and (sc > 3 or has_local_negation(tlm)):
+            tlt = None
+
+        # Score-gated tech patterns
         gm = gated_regex.search(txt)
         gt = gated_list[int(gm.lastgroup[1:])] if gm else None
-        if gt and sc > gated_max.get(gt, 3):
+        if gt and (sc > gated_max.get(gt, 3) or has_local_negation(gm)):
             gt = None
 
+        # UI_SERVICE
         um = ui_regex.search(txt)
         ut = ui_patterns[int(um.lastgroup[1:])] if um else None
+        if ut and has_local_negation(um):
+            ut = None
 
+        # Global negation guards
         guard_hit = guard_regex.search(txt) is not None
 
-        if guard_hit and sc >= 4:
-            if ft and ft.lower() in strong_fin:
-                labels.append("FIN_RISK"); sources.append("fin_risk_rule"); triggers.append(ft)
-            elif tt and is_multiword(tt):
-                labels.append("TECH_RISK"); sources.append("tech_risk_rule"); triggers.append(tt)
-            elif gt:
-                labels.append("TECH_RISK"); sources.append("tech_risk_rule"); triggers.append(gt)
-            elif ut and is_multiword(ut):
-                labels.append("UI_SERVICE"); sources.append("ui_service_rule"); triggers.append(ut)
-            else:
-                labels.append("POSITIVE"); sources.append("fallback_high_rating"); triggers.append("rating_fallback")
+        # Priority: FIN_RISK > TECH_RISK > UI_SERVICE > fallbacks
+        if ft:
+            labels.append("FIN_RISK"); sources.append("fin_risk_strong"); triggers.append(ft)
+        elif flt:
+            labels.append("FIN_RISK"); sources.append("fin_risk_low_score"); triggers.append(flt)
+        elif tat:
+            labels.append("TECH_RISK"); sources.append("tech_risk_any_score"); triggers.append(tat)
+        elif tlt:
+            labels.append("TECH_RISK"); sources.append("tech_risk_low_score"); triggers.append(tlt)
+        elif gt:
+            labels.append("TECH_RISK"); sources.append("tech_risk_gated"); triggers.append(gt)
+        elif ut:
+            labels.append("UI_SERVICE"); sources.append("ui_service_rule"); triggers.append(ut)
+        elif guard_hit and sc >= 4:
+            labels.append("POSITIVE"); sources.append("fallback_guard_positive"); triggers.append("guard_positive")
+        elif sc <= 3:
+            labels.append("UI_SERVICE"); sources.append("fallback_low_rating"); triggers.append("rating_fallback")
         else:
-            if ft:
-                labels.append("FIN_RISK"); sources.append("fin_risk_rule"); triggers.append(ft)
-            elif tt:
-                labels.append("TECH_RISK"); sources.append("tech_risk_rule"); triggers.append(tt)
-            elif gt:
-                labels.append("TECH_RISK"); sources.append("tech_risk_rule"); triggers.append(gt)
-            elif ut:
-                labels.append("UI_SERVICE"); sources.append("ui_service_rule"); triggers.append(ut)
-            elif sc <= 3:
-                labels.append("UI_SERVICE"); sources.append("fallback_low_rating"); triggers.append("rating_fallback")
-            else:
-                labels.append("POSITIVE"); sources.append("fallback_high_rating"); triggers.append("rating_fallback")
+            labels.append("POSITIVE"); sources.append("fallback_high_rating"); triggers.append("rating_fallback")
 
     return labels, sources, triggers
 
@@ -245,8 +291,9 @@ def print_terminal_summary(df):
         if len(mixed) > 0:
             print(f"Sample score>=4 {cls} rows:")
             for _, r in mixed.sample(n=min(5, len(mixed)), random_state=SEED).iterrows():
-                txt = str(r["clean_text"])[:120]
-                print(f"  score={r['score']} | trigger={r['matched_trigger']} | {txt}")
+                txt = str(r["clean_text"])[:160].encode('ascii', 'replace').decode('ascii')
+                trig = str(r["matched_trigger"]).encode('ascii', 'replace').decode('ascii')
+                print(f"  score={r['score']} | trigger={trig} | {txt}")
             print()
 
 
