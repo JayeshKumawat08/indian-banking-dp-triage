@@ -1,0 +1,31 @@
+{
+  "labels": [
+    "FIN_RISK",
+    "TECH_RISK",
+    "UI_SERVICE",
+    "POSITIVE"
+  ],
+  "decision_rule": "predict FIN_RISK if p(FIN_RISK) >= t, else argmax over the other three classes",
+  "thresholds": {
+    "indic_sbert_nonprivate_balanced": {
+      "objective": "f2",
+      "fin_threshold": 0.7652747631072998,
+      "epsilon_spent": null
+    },
+    "indic_sbert_dp_eps8_balanced": {
+      "objective": "f2",
+      "fin_threshold": 0.024485914036631584,
+      "epsilon_spent": 8.008573570148945
+    },
+    "indic_sbert_dp_eps3_balanced": {
+      "objective": "f2",
+      "fin_threshold": 0.016796551644802094,
+      "epsilon_spent": 3.006769195780749
+    },
+    "indic_sbert_dp_eps1_balanced": {
+      "objective": "f2",
+      "fin_threshold": 0.017674604430794716,
+      "epsilon_spent": 0.995314132816056
+    }
+  }
+}
