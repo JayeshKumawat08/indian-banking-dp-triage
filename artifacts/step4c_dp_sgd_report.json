@@ -1,0 +1,1288 @@
+{
+  "backbone": "l3cube-pune/indic-sentence-bert-nli",
+  "inputs": {
+    "labeled_parquet": "data/processed/train_val_labeled.parquet",
+    "embeddings": "data/processed/indic_sbert_embeddings_fp16.npy",
+    "review_ids": "data/processed/indic_sbert_review_ids.npy"
+  },
+  "classes": [
+    "FIN_RISK",
+    "TECH_RISK",
+    "UI_SERVICE",
+    "POSITIVE"
+  ],
+  "head": {
+    "architecture": "LayerNorm(768) -> Linear(768,128) -> LayerNorm(128) -> GELU -> Linear(128,4)",
+    "trainable_params": 100740
+  },
+  "training": {
+    "device": "cpu",
+    "optimizer": "AdamW",
+    "lr": 0.003,
+    "weight_decay": 0.0001,
+    "epochs": 10,
+    "batch_size": 1024,
+    "seed": 42,
+    "loss": "CrossEntropyLoss(weight, reduction='none').mean() over batch",
+    "dp": {
+      "delta": 1e-06,
+      "max_grad_norm": 1.0,
+      "accountant": "prv",
+      "fallback_accountant": "rdp",
+      "sampling": "poisson"
+    }
+  },
+  "models_dir": "data/models",
+  "runs": [
+    {
+      "model": "indic_sbert_nonprivate_balanced",
+      "split": "split_stratified",
+      "train_rows": 238605,
+      "val_rows": 42107,
+      "class_weighting": "balanced",
+      "class_weights": {
+        "FIN_RISK": 25.86784553527832,
+        "TECH_RISK": 1.4302798509597778,
+        "UI_SERVICE": 0.6037270426750183,
+        "POSITIVE": 0.6227424144744873
+      },
+      "target_epsilon": "inf",
+      "delta": null,
+      "max_grad_norm": null,
+      "epochs": 10,
+      "batch_size": 1024,
+      "trainable_params": 100740,
+      "epsilon_spent": null,
+      "accountant": null,
+      "epsilon_accountant": null,
+      "noise_multiplier": null,
+      "sample_rate": null,
+      "fit_time_sec": 50.12,
+      "inference_ms_per_1k": 1.745,
+      "macro_f1": 0.6957573113070201,
+      "weighted_f1": 0.8200649876356224,
+      "accuracy": 0.8134276961075355,
+      "macro_pr_auc": 0.8095002283372092,
+      "per_class": {
+        "FIN_RISK": {
+          "precision": 0.22644163150492264,
+          "recall": 0.7911547911547911,
+          "f1": 0.35210497539639146,
+          "pr_auc": 0.5514866123346668,
+          "support": 407
+        },
+        "TECH_RISK": {
+          "precision": 0.6510543390105434,
+          "recall": 0.8726729175159669,
+          "f1": 0.7457469662660396,
+          "pr_auc": 0.8397988403317298,
+          "support": 7359
+        },
+        "UI_SERVICE": {
+          "precision": 0.8585576788952434,
+          "recall": 0.7059700636577393,
+          "f1": 0.7748229740361919,
+          "pr_auc": 0.8837729397851265,
+          "support": 17437
+        },
+        "POSITIVE": {
+          "precision": 0.9219802220469575,
+          "recall": 0.8990179839091339,
+          "f1": 0.9103543295294576,
+          "pr_auc": 0.9629425208973136,
+          "support": 16904
+        }
+      },
+      "by_lang_slice": {
+        "english_only": {
+          "macro_f1": 0.6995070928685938,
+          "fin_risk_recall": 0.7989130434782609,
+          "tech_risk_recall": 0.8813439183442019,
+          "fin_risk_support": 368,
+          "tech_risk_support": 7054,
+          "support": 39888
+        },
+        "romanized_hinglish": {
+          "macro_f1": 0.614813415496839,
+          "fin_risk_recall": 0.8125,
+          "tech_risk_recall": 0.7265625,
+          "fin_risk_support": 32,
+          "tech_risk_support": 256,
+          "support": 1686
+        },
+        "devanagari_mixed": {
+          "macro_f1": 0.5123250187677031,
+          "fin_risk_recall": 0.2857142857142857,
+          "tech_risk_recall": 0.3877551020408163,
+          "fin_risk_support": 7,
+          "tech_risk_support": 49,
+          "support": 533
+        }
+      },
+      "by_sector": {
+        "Government": {
+          "macro_f1": 0.6870241532471774,
+          "fin_risk_recall": 0.7583333333333333,
+          "fin_risk_support": 240,
+          "support": 31043
+        },
+        "Private": {
+          "macro_f1": 0.7119522579360285,
+          "fin_risk_recall": 0.8383233532934131,
+          "fin_risk_support": 167,
+          "support": 11064
+        }
+      },
+      "confusion_matrix": [
+        [
+          322,
+          30,
+          43,
+          12
+        ],
+        [
+          205,
+          6422,
+          677,
+          55
+        ],
+        [
+          836,
+          3072,
+          12310,
+          1219
+        ],
+        [
+          59,
+          340,
+          1308,
+          15197
+        ]
+      ]
+    },
+    {
+      "model": "indic_sbert_dp_eps8_balanced",
+      "split": "split_stratified",
+      "train_rows": 238605,
+      "val_rows": 42107,
+      "class_weighting": "balanced",
+      "class_weights": {
+        "FIN_RISK": 25.86784553527832,
+        "TECH_RISK": 1.4302798509597778,
+        "UI_SERVICE": 0.6037270426750183,
+        "POSITIVE": 0.6227424144744873
+      },
+      "target_epsilon": 8.0,
+      "delta": 1e-06,
+      "max_grad_norm": 1.0,
+      "epochs": 10,
+      "batch_size": 1024,
+      "trainable_params": 100740,
+      "epsilon_spent": 8.008573570148945,
+      "accountant": "prv",
+      "epsilon_accountant": "prv",
+      "noise_multiplier": 0.549774169921875,
+      "sample_rate": 0.004291845493562232,
+      "fit_time_sec": 475.39,
+      "inference_ms_per_1k": 4.804,
+      "macro_f1": 0.7141682666333421,
+      "weighted_f1": 0.8364091676673405,
+      "accuracy": 0.8381741753152683,
+      "macro_pr_auc": 0.7713609008973185,
+      "per_class": {
+        "FIN_RISK": {
+          "precision": 0.7,
+          "recall": 0.2751842751842752,
+          "f1": 0.3950617283950617,
+          "pr_auc": 0.4418112051026906,
+          "support": 407
+        },
+        "TECH_RISK": {
+          "precision": 0.7821858598332819,
+          "recall": 0.6885446392172849,
+          "f1": 0.7323841873238419,
+          "pr_auc": 0.8170687255424824,
+          "support": 7359
+        },
+        "UI_SERVICE": {
+          "precision": 0.7878132418886837,
+          "recall": 0.8563973160520731,
+          "f1": 0.8206748735985931,
+          "pr_auc": 0.8722741982084959,
+          "support": 17437
+        },
+        "POSITIVE": {
+          "precision": 0.9192806103911833,
+          "recall": 0.8980714623757691,
+          "f1": 0.9085522772158717,
+          "pr_auc": 0.9542894747356047,
+          "support": 16904
+        }
+      },
+      "by_lang_slice": {
+        "english_only": {
+          "macro_f1": 0.7221849780250484,
+          "fin_risk_recall": 0.29347826086956524,
+          "tech_risk_recall": 0.7034306776297137,
+          "fin_risk_support": 368,
+          "tech_risk_support": 7054,
+          "support": 39888
+        },
+        "romanized_hinglish": {
+          "macro_f1": 0.5625236854899902,
+          "fin_risk_recall": 0.125,
+          "tech_risk_recall": 0.3828125,
+          "fin_risk_support": 32,
+          "tech_risk_support": 256,
+          "support": 1686
+        },
+        "devanagari_mixed": {
+          "macro_f1": 0.47985449378461476,
+          "fin_risk_recall": 0.0,
+          "tech_risk_recall": 0.14285714285714285,
+          "fin_risk_support": 7,
+          "tech_risk_support": 49,
+          "support": 533
+        }
+      },
+      "by_sector": {
+        "Government": {
+          "macro_f1": 0.7032226596926954,
+          "fin_risk_recall": 0.2375,
+          "fin_risk_support": 240,
+          "support": 31043
+        },
+        "Private": {
+          "macro_f1": 0.7294460488856492,
+          "fin_risk_recall": 0.32934131736526945,
+          "fin_risk_support": 167,
+          "support": 11064
+        }
+      },
+      "confusion_matrix": [
+        [
+          112,
+          26,
+          254,
+          15
+        ],
+        [
+          4,
+          5067,
+          2199,
+          89
+        ],
+        [
+          38,
+          1237,
+          14933,
+          1229
+        ],
+        [
+          6,
+          148,
+          1569,
+          15181
+        ]
+      ]
+    },
+    {
+      "model": "indic_sbert_dp_eps3_balanced",
+      "split": "split_stratified",
+      "train_rows": 238605,
+      "val_rows": 42107,
+      "class_weighting": "balanced",
+      "class_weights": {
+        "FIN_RISK": 25.86784553527832,
+        "TECH_RISK": 1.4302798509597778,
+        "UI_SERVICE": 0.6037270426750183,
+        "POSITIVE": 0.6227424144744873
+      },
+      "target_epsilon": 3.0,
+      "delta": 1e-06,
+      "max_grad_norm": 1.0,
+      "epochs": 10,
+      "batch_size": 1024,
+      "trainable_params": 100740,
+      "epsilon_spent": 3.006769195780749,
+      "accountant": "prv",
+      "epsilon_accountant": "prv",
+      "noise_multiplier": 0.736083984375,
+      "sample_rate": 0.004291845493562232,
+      "fit_time_sec": 465.45,
+      "inference_ms_per_1k": 4.144,
+      "macro_f1": 0.695531838628114,
+      "weighted_f1": 0.8317669627683723,
+      "accuracy": 0.8341130928349205,
+      "macro_pr_auc": 0.7624174787661636,
+      "per_class": {
+        "FIN_RISK": {
+          "precision": 0.7086614173228346,
+          "recall": 0.22113022113022113,
+          "f1": 0.33707865168539325,
+          "pr_auc": 0.42163330664858295,
+          "support": 407
+        },
+        "TECH_RISK": {
+          "precision": 0.7814285714285715,
+          "recall": 0.6689767631471667,
+          "f1": 0.7208433999560729,
+          "pr_auc": 0.8066275380392466,
+          "support": 7359
+        },
+        "UI_SERVICE": {
+          "precision": 0.7793229166666666,
+          "recall": 0.8581177954923439,
+          "f1": 0.8168245216584328,
+          "pr_auc": 0.8677127493683933,
+          "support": 17437
+        },
+        "POSITIVE": {
+          "precision": 0.9190533980582525,
+          "recall": 0.8960009465215334,
+          "f1": 0.9073807812125569,
+          "pr_auc": 0.9536963210084317,
+          "support": 16904
+        }
+      },
+      "by_lang_slice": {
+        "english_only": {
+          "macro_f1": 0.7033290561572799,
+          "fin_risk_recall": 0.2391304347826087,
+          "tech_risk_recall": 0.6825914374822796,
+          "fin_risk_support": 368,
+          "tech_risk_support": 7054,
+          "support": 39888
+        },
+        "romanized_hinglish": {
+          "macro_f1": 0.5393679925560018,
+          "fin_risk_recall": 0.0625,
+          "tech_risk_recall": 0.390625,
+          "fin_risk_support": 32,
+          "tech_risk_support": 256,
+          "support": 1686
+        },
+        "devanagari_mixed": {
+          "macro_f1": 0.48344611528822057,
+          "fin_risk_recall": 0.0,
+          "tech_risk_recall": 0.16326530612244897,
+          "fin_risk_support": 7,
+          "tech_risk_support": 49,
+          "support": 533
+        }
+      },
+      "by_sector": {
+        "Government": {
+          "macro_f1": 0.6818212405713066,
+          "fin_risk_recall": 0.17916666666666667,
+          "fin_risk_support": 240,
+          "support": 31043
+        },
+        "Private": {
+          "macro_f1": 0.7142912445179757,
+          "fin_risk_recall": 0.281437125748503,
+          "fin_risk_support": 167,
+          "support": 11064
+        }
+      },
+      "confusion_matrix": [
+        [
+          90,
+          25,
+          278,
+          14
+        ],
+        [
+          4,
+          4923,
+          2345,
+          87
+        ],
+        [
+          28,
+          1213,
+          14963,
+          1233
+        ],
+        [
+          5,
+          139,
+          1614,
+          15146
+        ]
+      ]
+    },
+    {
+      "model": "indic_sbert_dp_eps1_balanced",
+      "split": "split_stratified",
+      "train_rows": 238605,
+      "val_rows": 42107,
+      "class_weighting": "balanced",
+      "class_weights": {
+        "FIN_RISK": 25.86784553527832,
+        "TECH_RISK": 1.4302798509597778,
+        "UI_SERVICE": 0.6037270426750183,
+        "POSITIVE": 0.6227424144744873
+      },
+      "target_epsilon": 1.0,
+      "delta": 1e-06,
+      "max_grad_norm": 1.0,
+      "epochs": 10,
+      "batch_size": 1024,
+      "trainable_params": 100740,
+      "epsilon_spent": 0.995314132816056,
+      "accountant": "prv",
+      "epsilon_accountant": "prv",
+      "noise_multiplier": 1.15234375,
+      "sample_rate": 0.004291845493562232,
+      "fit_time_sec": 465.98,
+      "inference_ms_per_1k": 6.714,
+      "macro_f1": 0.6555044612963223,
+      "weighted_f1": 0.8225447604782423,
+      "accuracy": 0.8258959317928135,
+      "macro_pr_auc": 0.746025947456881,
+      "per_class": {
+        "FIN_RISK": {
+          "precision": 0.684931506849315,
+          "recall": 0.12285012285012285,
+          "f1": 0.20833333333333334,
+          "pr_auc": 0.3853924345451377,
+          "support": 407
+        },
+        "TECH_RISK": {
+          "precision": 0.7648574649702046,
+          "recall": 0.6453322462291072,
+          "f1": 0.7000294811320755,
+          "pr_auc": 0.7868239061112507,
+          "support": 7359
+        },
+        "UI_SERVICE": {
+          "precision": 0.768265606443951,
+          "recall": 0.8533004530595859,
+          "f1": 0.8085534181067275,
+          "pr_auc": 0.859661469915133,
+          "support": 17437
+        },
+        "POSITIVE": {
+          "precision": 0.9173654149957468,
+          "recall": 0.8931613819214387,
+          "f1": 0.9051016126131527,
+          "pr_auc": 0.9522259792560023,
+          "support": 16904
+        }
+      },
+      "by_lang_slice": {
+        "english_only": {
+          "macro_f1": 0.6616737859660778,
+          "fin_risk_recall": 0.1331521739130435,
+          "tech_risk_recall": 0.6583498724128154,
+          "fin_risk_support": 368,
+          "tech_risk_support": 7054,
+          "support": 39888
+        },
+        "romanized_hinglish": {
+          "macro_f1": 0.5211723202424337,
+          "fin_risk_recall": 0.03125,
+          "tech_risk_recall": 0.38671875,
+          "fin_risk_support": 32,
+          "tech_risk_support": 256,
+          "support": 1686
+        },
+        "devanagari_mixed": {
+          "macro_f1": 0.4640880634390651,
+          "fin_risk_recall": 0.0,
+          "tech_risk_recall": 0.12244897959183673,
+          "fin_risk_support": 7,
+          "tech_risk_support": 49,
+          "support": 533
+        }
+      },
+      "by_sector": {
+        "Government": {
+          "macro_f1": 0.6459196268623599,
+          "fin_risk_recall": 0.1,
+          "fin_risk_support": 240,
+          "support": 31043
+        },
+        "Private": {
+          "macro_f1": 0.6695648108399939,
+          "fin_risk_recall": 0.15568862275449102,
+          "fin_risk_support": 167,
+          "support": 11064
+        }
+      },
+      "confusion_matrix": [
+        [
+          50,
+          29,
+          313,
+          15
+        ],
+        [
+          3,
+          4749,
+          2514,
+          93
+        ],
+        [
+          17,
+          1289,
+          14879,
+          1252
+        ],
+        [
+          3,
+          142,
+          1661,
+          15098
+        ]
+      ]
+    },
+    {
+      "model": "indic_sbert_nonprivate_unweighted",
+      "split": "split_stratified",
+      "train_rows": 238605,
+      "val_rows": 42107,
+      "class_weighting": "unweighted",
+      "class_weights": null,
+      "target_epsilon": "inf",
+      "delta": null,
+      "max_grad_norm": null,
+      "epochs": 10,
+      "batch_size": 1024,
+      "trainable_params": 100740,
+      "epsilon_spent": null,
+      "accountant": null,
+      "epsilon_accountant": null,
+      "noise_multiplier": null,
+      "sample_rate": null,
+      "fit_time_sec": 48.72,
+      "inference_ms_per_1k": 3.039,
+      "macro_f1": 0.7463507861254263,
+      "weighted_f1": 0.8346645627017719,
+      "accuracy": 0.8338993516517443,
+      "macro_pr_auc": 0.8270989661382082,
+      "per_class": {
+        "FIN_RISK": {
+          "precision": 0.7707317073170732,
+          "recall": 0.3882063882063882,
+          "f1": 0.5163398692810458,
+          "pr_auc": 0.5780201361614515,
+          "support": 407
+        },
+        "TECH_RISK": {
+          "precision": 0.6571057365580651,
+          "recall": 0.8934637858404675,
+          "f1": 0.7572703714367982,
+          "pr_auc": 0.8680592976562297,
+          "support": 7359
+        },
+        "UI_SERVICE": {
+          "precision": 0.862116991643454,
+          "recall": 0.7454837414692894,
+          "f1": 0.7995694294940796,
+          "pr_auc": 0.898242701689397,
+          "support": 17437
+        },
+        "POSITIVE": {
+          "precision": 0.9145558330360328,
+          "recall": 0.9099029815428301,
+          "f1": 0.9122234742897811,
+          "pr_auc": 0.9640737290457544,
+          "support": 16904
+        }
+      },
+      "by_lang_slice": {
+        "english_only": {
+          "macro_f1": 0.7536194032850086,
+          "fin_risk_recall": 0.41032608695652173,
+          "tech_risk_recall": 0.9033172667989793,
+          "fin_risk_support": 368,
+          "tech_risk_support": 7054,
+          "support": 39888
+        },
+        "romanized_hinglish": {
+          "macro_f1": 0.6353391912334558,
+          "fin_risk_recall": 0.21875,
+          "tech_risk_recall": 0.70703125,
+          "fin_risk_support": 32,
+          "tech_risk_support": 256,
+          "support": 1686
+        },
+        "devanagari_mixed": {
+          "macro_f1": 0.5206998857937335,
+          "fin_risk_recall": 0.0,
+          "tech_risk_recall": 0.4489795918367347,
+          "fin_risk_support": 7,
+          "tech_risk_support": 49,
+          "support": 533
+        }
+      },
+      "by_sector": {
+        "Government": {
+          "macro_f1": 0.7366431795642425,
+          "fin_risk_recall": 0.35833333333333334,
+          "fin_risk_support": 240,
+          "support": 31043
+        },
+        "Private": {
+          "macro_f1": 0.7620700846164988,
+          "fin_risk_recall": 0.4311377245508982,
+          "fin_risk_support": 167,
+          "support": 11064
+        }
+      },
+      "confusion_matrix": [
+        [
+          158,
+          73,
+          162,
+          14
+        ],
+        [
+          6,
+          6575,
+          698,
+          80
+        ],
+        [
+          35,
+          3060,
+          12999,
+          1343
+        ],
+        [
+          6,
+          298,
+          1219,
+          15381
+        ]
+      ]
+    },
+    {
+      "model": "indic_sbert_dp_eps3_unweighted",
+      "split": "split_stratified",
+      "train_rows": 238605,
+      "val_rows": 42107,
+      "class_weighting": "unweighted",
+      "class_weights": null,
+      "target_epsilon": 3.0,
+      "delta": 1e-06,
+      "max_grad_norm": 1.0,
+      "epochs": 10,
+      "batch_size": 1024,
+      "trainable_params": 100740,
+      "epsilon_spent": 3.006769195780749,
+      "accountant": "prv",
+      "epsilon_accountant": "prv",
+      "noise_multiplier": 0.736083984375,
+      "sample_rate": 0.004291845493562232,
+      "fit_time_sec": 457.67,
+      "inference_ms_per_1k": 5.832,
+      "macro_f1": 0.6755341713596938,
+      "weighted_f1": 0.8303781200741543,
+      "accuracy": 0.8335668653668036,
+      "macro_pr_auc": 0.7587362043166053,
+      "per_class": {
+        "FIN_RISK": {
+          "precision": 0.7303370786516854,
+          "recall": 0.1597051597051597,
+          "f1": 0.2620967741935484,
+          "pr_auc": 0.40862192959742577,
+          "support": 407
+        },
+        "TECH_RISK": {
+          "precision": 0.7911308935047807,
+          "recall": 0.6521266476423427,
+          "f1": 0.7149348230912477,
+          "pr_auc": 0.8057647642820421,
+          "support": 7359
+        },
+        "UI_SERVICE": {
+          "precision": 0.7742216751295071,
+          "recall": 0.8656879050295349,
+          "f1": 0.8174040179780149,
+          "pr_auc": 0.8681418485535662,
+          "support": 17437
+        },
+        "POSITIVE": {
+          "precision": 0.9200850805226375,
+          "recall": 0.8956460009465216,
+          "f1": 0.9077010701759645,
+          "pr_auc": 0.9524162748333869,
+          "support": 16904
+        }
+      },
+      "by_lang_slice": {
+        "english_only": {
+          "macro_f1": 0.6828751031724233,
+          "fin_risk_recall": 0.17391304347826086,
+          "tech_risk_recall": 0.666146867025801,
+          "fin_risk_support": 368,
+          "tech_risk_support": 7054,
+          "support": 39888
+        },
+        "romanized_hinglish": {
+          "macro_f1": 0.5190992748881075,
+          "fin_risk_recall": 0.03125,
+          "tech_risk_recall": 0.35546875,
+          "fin_risk_support": 32,
+          "tech_risk_support": 256,
+          "support": 1686
+        },
+        "devanagari_mixed": {
+          "macro_f1": 0.4933065292677702,
+          "fin_risk_recall": 0.0,
+          "tech_risk_recall": 0.1836734693877551,
+          "fin_risk_support": 7,
+          "tech_risk_support": 49,
+          "support": 533
+        }
+      },
+      "by_sector": {
+        "Government": {
+          "macro_f1": 0.6689052502506637,
+          "fin_risk_recall": 0.14166666666666666,
+          "fin_risk_support": 240,
+          "support": 31043
+        },
+        "Private": {
+          "macro_f1": 0.685030993587787,
+          "fin_risk_recall": 0.18562874251497005,
+          "fin_risk_support": 167,
+          "support": 11064
+        }
+      },
+      "confusion_matrix": [
+        [
+          65,
+          25,
+          303,
+          14
+        ],
+        [
+          3,
+          4799,
+          2470,
+          87
+        ],
+        [
+          17,
+          1111,
+          15095,
+          1214
+        ],
+        [
+          4,
+          131,
+          1629,
+          15140
+        ]
+      ]
+    },
+    {
+      "model": "indic_sbert_nonprivate_balanced",
+      "split": "split_temporal",
+      "train_rows": 218796,
+      "val_rows": 61916,
+      "class_weighting": "balanced",
+      "class_weights": {
+        "FIN_RISK": 26.475799560546875,
+        "TECH_RISK": 1.4735722541809082,
+        "UI_SERVICE": 0.6059756875038147,
+        "POSITIVE": 0.6122291088104248
+      },
+      "target_epsilon": "inf",
+      "delta": null,
+      "max_grad_norm": null,
+      "epochs": 10,
+      "batch_size": 1024,
+      "trainable_params": 100740,
+      "epsilon_spent": null,
+      "accountant": null,
+      "epsilon_accountant": null,
+      "noise_multiplier": null,
+      "sample_rate": null,
+      "fit_time_sec": 45.62,
+      "inference_ms_per_1k": 1.629,
+      "macro_f1": 0.7107976476187292,
+      "weighted_f1": 0.8251577496010688,
+      "accuracy": 0.819497383551909,
+      "macro_pr_auc": 0.8057677852925954,
+      "per_class": {
+        "FIN_RISK": {
+          "precision": 0.25410677618069816,
+          "recall": 0.7650695517774343,
+          "f1": 0.3815028901734104,
+          "pr_auc": 0.5478982650139641,
+          "support": 647
+        },
+        "TECH_RISK": {
+          "precision": 0.7115786439945241,
+          "recall": 0.8267894516534114,
+          "f1": 0.7648698884758365,
+          "pr_auc": 0.8412074534760708,
+          "support": 11945
+        },
+        "UI_SERVICE": {
+          "precision": 0.8331225229783287,
+          "recall": 0.7607021866338158,
+          "f1": 0.7952670342496077,
+          "pr_auc": 0.8794069335110718,
+          "support": 25976
+        },
+        "POSITIVE": {
+          "precision": 0.9212373161682536,
+          "recall": 0.8826880246702073,
+          "f1": 0.9015507775760625,
+          "pr_auc": 0.9545584891692748,
+          "support": 23348
+        }
+      },
+      "by_lang_slice": {
+        "english_only": {
+          "macro_f1": 0.7147603637508386,
+          "fin_risk_recall": 0.7820069204152249,
+          "tech_risk_recall": 0.8397227827002368,
+          "fin_risk_support": 578,
+          "tech_risk_support": 11399,
+          "support": 58196
+        },
+        "romanized_hinglish": {
+          "macro_f1": 0.6176715667983497,
+          "fin_risk_recall": 0.7272727272727273,
+          "tech_risk_recall": 0.5733333333333334,
+          "fin_risk_support": 55,
+          "tech_risk_support": 450,
+          "support": 2816
+        },
+        "devanagari_mixed": {
+          "macro_f1": 0.5641621063623494,
+          "fin_risk_recall": 0.21428571428571427,
+          "tech_risk_recall": 0.4791666666666667,
+          "fin_risk_support": 14,
+          "tech_risk_support": 96,
+          "support": 904
+        }
+      },
+      "by_sector": {
+        "Government": {
+          "macro_f1": 0.7017916394629455,
+          "fin_risk_recall": 0.727710843373494,
+          "fin_risk_support": 415,
+          "support": 50935
+        },
+        "Private": {
+          "macro_f1": 0.7288827998281437,
+          "fin_risk_recall": 0.8318965517241379,
+          "fin_risk_support": 232,
+          "support": 10981
+        }
+      },
+      "confusion_matrix": [
+        [
+          495,
+          37,
+          104,
+          11
+        ],
+        [
+          318,
+          9876,
+          1673,
+          78
+        ],
+        [
+          1043,
+          3500,
+          19760,
+          1673
+        ],
+        [
+          92,
+          466,
+          2181,
+          20609
+        ]
+      ]
+    },
+    {
+      "model": "indic_sbert_dp_eps8_balanced",
+      "split": "split_temporal",
+      "train_rows": 218796,
+      "val_rows": 61916,
+      "class_weighting": "balanced",
+      "class_weights": {
+        "FIN_RISK": 26.475799560546875,
+        "TECH_RISK": 1.4735722541809082,
+        "UI_SERVICE": 0.6059756875038147,
+        "POSITIVE": 0.6122291088104248
+      },
+      "target_epsilon": 8.0,
+      "delta": 1e-06,
+      "max_grad_norm": 1.0,
+      "epochs": 10,
+      "batch_size": 1024,
+      "trainable_params": 100740,
+      "epsilon_spent": 7.9951898337559415,
+      "accountant": "prv",
+      "epsilon_accountant": "prv",
+      "noise_multiplier": 0.555877685546875,
+      "sample_rate": 0.004672897196261682,
+      "fit_time_sec": 399.3,
+      "inference_ms_per_1k": 2.035,
+      "macro_f1": 0.6994578982948632,
+      "weighted_f1": 0.820242220613433,
+      "accuracy": 0.8211447767943666,
+      "macro_pr_auc": 0.7604735446938494,
+      "per_class": {
+        "FIN_RISK": {
+          "precision": 0.7066666666666667,
+          "recall": 0.24574961360123648,
+          "f1": 0.3646788990825688,
+          "pr_auc": 0.4305326627411297,
+          "support": 647
+        },
+        "TECH_RISK": {
+          "precision": 0.7316179532017654,
+          "recall": 0.7355378819589786,
+          "f1": 0.7335726809718628,
+          "pr_auc": 0.805949981335849,
+          "support": 11945
+        },
+        "UI_SERVICE": {
+          "precision": 0.785590117246736,
+          "recall": 0.8176778564829073,
+          "f1": 0.8013128855186463,
+          "pr_auc": 0.8598333160789133,
+          "support": 25976
+        },
+        "POSITIVE": {
+          "precision": 0.912210200927357,
+          "recall": 0.8847438752783965,
+          "f1": 0.8982671276063748,
+          "pr_auc": 0.9455782186195054,
+          "support": 23348
+        }
+      },
+      "by_lang_slice": {
+        "english_only": {
+          "macro_f1": 0.7065955536285649,
+          "fin_risk_recall": 0.26124567474048443,
+          "tech_risk_recall": 0.753750328976226,
+          "fin_risk_support": 578,
+          "tech_risk_support": 11399,
+          "support": 58196
+        },
+        "romanized_hinglish": {
+          "macro_f1": 0.5594513909016489,
+          "fin_risk_recall": 0.14545454545454545,
+          "tech_risk_recall": 0.38666666666666666,
+          "fin_risk_support": 55,
+          "tech_risk_support": 450,
+          "support": 2816
+        },
+        "devanagari_mixed": {
+          "macro_f1": 0.4914953975386759,
+          "fin_risk_recall": 0.0,
+          "tech_risk_recall": 0.20833333333333334,
+          "fin_risk_support": 14,
+          "tech_risk_support": 96,
+          "support": 904
+        }
+      },
+      "by_sector": {
+        "Government": {
+          "macro_f1": 0.6825199875271881,
+          "fin_risk_recall": 0.19518072289156627,
+          "fin_risk_support": 415,
+          "support": 50935
+        },
+        "Private": {
+          "macro_f1": 0.7300926351940276,
+          "fin_risk_recall": 0.33620689655172414,
+          "fin_risk_support": 232,
+          "support": 10981
+        }
+      },
+      "confusion_matrix": [
+        [
+          159,
+          67,
+          395,
+          26
+        ],
+        [
+          11,
+          8786,
+          3027,
+          121
+        ],
+        [
+          51,
+          2844,
+          21240,
+          1841
+        ],
+        [
+          4,
+          312,
+          2375,
+          20657
+        ]
+      ]
+    },
+    {
+      "model": "indic_sbert_dp_eps3_balanced",
+      "split": "split_temporal",
+      "train_rows": 218796,
+      "val_rows": 61916,
+      "class_weighting": "balanced",
+      "class_weights": {
+        "FIN_RISK": 26.475799560546875,
+        "TECH_RISK": 1.4735722541809082,
+        "UI_SERVICE": 0.6059756875038147,
+        "POSITIVE": 0.6122291088104248
+      },
+      "target_epsilon": 3.0,
+      "delta": 1e-06,
+      "max_grad_norm": 1.0,
+      "epochs": 10,
+      "batch_size": 1024,
+      "trainable_params": 100740,
+      "epsilon_spent": 2.9996964024487625,
+      "accountant": "prv",
+      "epsilon_accountant": "prv",
+      "noise_multiplier": 0.7470703125,
+      "sample_rate": 0.004672897196261682,
+      "fit_time_sec": 275.47,
+      "inference_ms_per_1k": 5.465,
+      "macro_f1": 0.6711564740654776,
+      "weighted_f1": 0.8152374760529515,
+      "accuracy": 0.8172685574003489,
+      "macro_pr_auc": 0.7484576184177051,
+      "per_class": {
+        "FIN_RISK": {
+          "precision": 0.762589928057554,
+          "recall": 0.16383307573415765,
+          "f1": 0.2697201017811705,
+          "pr_auc": 0.3974437641736804,
+          "support": 647
+        },
+        "TECH_RISK": {
+          "precision": 0.7409950071326676,
+          "recall": 0.695772289660946,
+          "f1": 0.7176719485341738,
+          "pr_auc": 0.7968678321407511,
+          "support": 11945
+        },
+        "UI_SERVICE": {
+          "precision": 0.770840027132198,
+          "recall": 0.8312288266091777,
+          "f1": 0.7998962713245782,
+          "pr_auc": 0.854775217648538,
+          "support": 25976
+        },
+        "POSITIVE": {
+          "precision": 0.9132150776053215,
+          "recall": 0.8820027411341442,
+          "f1": 0.8973375746219879,
+          "pr_auc": 0.944743659707851,
+          "support": 23348
+        }
+      },
+      "by_lang_slice": {
+        "english_only": {
+          "macro_f1": 0.6775698363648927,
+          "fin_risk_recall": 0.17474048442906576,
+          "tech_risk_recall": 0.7140977278708659,
+          "fin_risk_support": 578,
+          "tech_risk_support": 11399,
+          "support": 58196
+        },
+        "romanized_hinglish": {
+          "macro_f1": 0.530321456629748,
+          "fin_risk_recall": 0.09090909090909091,
+          "tech_risk_recall": 0.3422222222222222,
+          "fin_risk_support": 55,
+          "tech_risk_support": 450,
+          "support": 2816
+        },
+        "devanagari_mixed": {
+          "macro_f1": 0.48351428916336286,
+          "fin_risk_recall": 0.0,
+          "tech_risk_recall": 0.17708333333333334,
+          "fin_risk_support": 14,
+          "tech_risk_support": 96,
+          "support": 904
+        }
+      },
+      "by_sector": {
+        "Government": {
+          "macro_f1": 0.6557446094003463,
+          "fin_risk_recall": 0.12530120481927712,
+          "fin_risk_support": 415,
+          "support": 50935
+        },
+        "Private": {
+          "macro_f1": 0.6998121872629237,
+          "fin_risk_recall": 0.23275862068965517,
+          "fin_risk_support": 232,
+          "support": 10981
+        }
+      },
+      "confusion_matrix": [
+        [
+          106,
+          58,
+          457,
+          26
+        ],
+        [
+          6,
+          8311,
+          3504,
+          124
+        ],
+        [
+          25,
+          2552,
+          21592,
+          1807
+        ],
+        [
+          2,
+          295,
+          2458,
+          20593
+        ]
+      ]
+    },
+    {
+      "model": "indic_sbert_dp_eps1_balanced",
+      "split": "split_temporal",
+      "train_rows": 218796,
+      "val_rows": 61916,
+      "class_weighting": "balanced",
+      "class_weights": {
+        "FIN_RISK": 26.475799560546875,
+        "TECH_RISK": 1.4735722541809082,
+        "UI_SERVICE": 0.6059756875038147,
+        "POSITIVE": 0.6122291088104248
+      },
+      "target_epsilon": 1.0,
+      "delta": 1e-06,
+      "max_grad_norm": 1.0,
+      "epochs": 10,
+      "batch_size": 1024,
+      "trainable_params": 100740,
+      "epsilon_spent": 0.9948715313377765,
+      "accountant": "prv",
+      "epsilon_accountant": "prv",
+      "noise_multiplier": 1.1865234375,
+      "sample_rate": 0.004672897196261682,
+      "fit_time_sec": 342.36,
+      "inference_ms_per_1k": 8.411,
+      "macro_f1": 0.6386097044744696,
+      "weighted_f1": 0.8083001562981105,
+      "accuracy": 0.8108081917436527,
+      "macro_pr_auc": 0.7304852151926655,
+      "per_class": {
+        "FIN_RISK": {
+          "precision": 0.8028169014084507,
+          "recall": 0.08809891808346214,
+          "f1": 0.15877437325905291,
+          "pr_auc": 0.34834433809061116,
+          "support": 647
+        },
+        "TECH_RISK": {
+          "precision": 0.7227308396547214,
+          "recall": 0.693930514859774,
+          "f1": 0.7080379260271632,
+          "pr_auc": 0.7832273714100402,
+          "support": 11945
+        },
+        "UI_SERVICE": {
+          "precision": 0.7647521636506688,
+          "recall": 0.823221435170927,
+          "f1": 0.7929103785828173,
+          "pr_auc": 0.8468743729153463,
+          "support": 25976
+        },
+        "POSITIVE": {
+          "precision": 0.9133577228517891,
+          "recall": 0.8768202843926675,
+          "f1": 0.8947161400288449,
+          "pr_auc": 0.9434947783546644,
+          "support": 23348
+        }
+      },
+      "by_lang_slice": {
+        "english_only": {
+          "macro_f1": 0.6437225880297437,
+          "fin_risk_recall": 0.09342560553633218,
+          "tech_risk_recall": 0.7123431879989472,
+          "fin_risk_support": 578,
+          "tech_risk_support": 11399,
+          "support": 58196
+        },
+        "romanized_hinglish": {
+          "macro_f1": 0.5047332435997366,
+          "fin_risk_recall": 0.05454545454545454,
+          "tech_risk_recall": 0.33111111111111113,
+          "fin_risk_support": 55,
+          "tech_risk_support": 450,
+          "support": 2816
+        },
+        "devanagari_mixed": {
+          "macro_f1": 0.4859420151536342,
+          "fin_risk_recall": 0.0,
+          "tech_risk_recall": 0.20833333333333334,
+          "fin_risk_support": 14,
+          "tech_risk_support": 96,
+          "support": 904
+        }
+      },
+      "by_sector": {
+        "Government": {
+          "macro_f1": 0.6259117498671405,
+          "fin_risk_recall": 0.06265060240963856,
+          "fin_risk_support": 415,
+          "support": 50935
+        },
+        "Private": {
+          "macro_f1": 0.6647021253171906,
+          "fin_risk_recall": 0.1336206896551724,
+          "fin_risk_support": 232,
+          "support": 10981
+        }
+      },
+      "confusion_matrix": [
+        [
+          57,
+          59,
+          506,
+          25
+        ],
+        [
+          2,
+          8289,
+          3525,
+          129
+        ],
+        [
+          11,
+          2793,
+          21384,
+          1788
+        ],
+        [
+          1,
+          328,
+          2547,
+          20472
+        ]
+      ]
+    }
+  ]
+}
