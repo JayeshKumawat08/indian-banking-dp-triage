@@ -126,43 +126,52 @@ def compute_metrics(y_true, y_pred, y_proba, class_labels, texts_meta=None):
     }
 
     if texts_meta is not None:
+        fin_idx = CLASS_TO_IDX["FIN_RISK"]
+        tech_idx = CLASS_TO_IDX["TECH_RISK"]
+
         lang_f1 = {}
         for lang in ["english_only", "romanized_hinglish", "devanagari_mixed"]:
-            mask = texts_meta["lang_slice"] == lang
+            mask = (texts_meta["lang_slice"] == lang).to_numpy()
             if mask.sum() > 0:
                 yt = y_true[mask]
                 yp = y_pred[mask]
-                macro_f1_lang = f1_score(yt, yp, average="macro", labels=range(len(class_labels)))
-                fin_idx = CLASS_TO_IDX["FIN_RISK"]
-                tech_idx = CLASS_TO_IDX["TECH_RISK"]
-                fin_recall = rec[fin_idx] if mask.sum() > 0 else 0.0
-                tech_recall = rec[tech_idx] if mask.sum() > 0 else 0.0
+                macro_f1_lang = f1_score(
+                    yt, yp, average="macro", labels=range(len(class_labels)), zero_division=0
+                )
+                fin_mask = yt == fin_idx
+                tech_mask = yt == tech_idx
+                fin_recall = float((yp[fin_mask] == fin_idx).mean()) if fin_mask.any() else None
+                tech_recall = float((yp[tech_mask] == tech_idx).mean()) if tech_mask.any() else None
                 lang_f1[lang] = {
                     "macro_f1": float(macro_f1_lang),
-                    "fin_risk_recall": float(fin_recall),
-                    "tech_risk_recall": float(tech_recall),
+                    "fin_risk_recall": fin_recall,
+                    "tech_risk_recall": tech_recall,
+                    "fin_risk_support": int(fin_mask.sum()),
+                    "tech_risk_support": int(tech_mask.sum()),
                     "support": int(mask.sum()),
                 }
         result["by_lang_slice"] = lang_f1
 
         sector_f1 = {}
         for sector in ["Government", "Private"]:
-            mask = texts_meta["Bank_Type"] == sector
+            mask = (texts_meta["Bank_Type"] == sector).to_numpy()
             if mask.sum() > 0:
                 yt = y_true[mask]
                 yp = y_pred[mask]
-                macro_f1_sec = f1_score(yt, yp, average="macro", labels=range(len(class_labels)))
-                fin_idx = CLASS_TO_IDX["FIN_RISK"]
-                fin_recall = rec[fin_idx] if mask.sum() > 0 else 0.0
+                macro_f1_sec = f1_score(
+                    yt, yp, average="macro", labels=range(len(class_labels)), zero_division=0
+                )
+                fin_mask = yt == fin_idx
+                fin_recall = float((yp[fin_mask] == fin_idx).mean()) if fin_mask.any() else None
                 sector_f1[sector] = {
                     "macro_f1": float(macro_f1_sec),
-                    "fin_risk_recall": float(fin_recall),
+                    "fin_risk_recall": fin_recall,
+                    "fin_risk_support": int(fin_mask.sum()),
                     "support": int(mask.sum()),
                 }
         result["by_sector"] = sector_f1
 
     return result
-
 
 def train_and_eval(model_name, pipe, X_train, y_train, X_val, y_val, val_meta, fit_kwargs=None):
     start = time.time()
