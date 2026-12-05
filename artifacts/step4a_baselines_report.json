@@ -1,0 +1,791 @@
+{
+  "experiments": {
+    "logreg_masked_balanced": {
+      "splits": {
+        "split_stratified": {
+          "macro_f1": 0.8972505109743055,
+          "weighted_f1": 0.9124590966941553,
+          "accuracy": 0.912484859999525,
+          "macro_pr_auc": 0.9490848094803171,
+          "per_class": {
+            "FIN_RISK": {
+              "precision": 0.7770700636942676,
+              "recall": 0.8992628992628993,
+              "f1": 0.8337129840546698,
+              "pr_auc": 0.913769334657941,
+              "support": 407
+            },
+            "TECH_RISK": {
+              "precision": 0.9227950798220361,
+              "recall": 0.9582823753227341,
+              "f1": 0.9402039864009066,
+              "pr_auc": 0.9759091390103138,
+              "support": 7359
+            },
+            "UI_SERVICE": {
+              "precision": 0.9009396126962301,
+              "recall": 0.9018179732752194,
+              "f1": 0.9013785790031813,
+              "pr_auc": 0.947073023777229,
+              "support": 17437
+            },
+            "POSITIVE": {
+              "precision": 0.9237605804111245,
+              "recall": 0.903868906767629,
+              "f1": 0.9137064944384643,
+              "pr_auc": 0.9595877404757845,
+              "support": 16904
+            }
+          },
+          "confusion_matrix": [
+            [
+              366,
+              15,
+              22,
+              4
+            ],
+            [
+              15,
+              7052,
+              260,
+              32
+            ],
+            [
+              65,
+              422,
+              15725,
+              1225
+            ],
+            [
+              25,
+              153,
+              1447,
+              15279
+            ]
+          ],
+          "by_lang_slice": {
+            "english_only": {
+              "macro_f1": 0.9011842067580276,
+              "fin_risk_recall": 0.8992628992628993,
+              "tech_risk_recall": 0.9582823753227341,
+              "support": 39888
+            },
+            "romanized_hinglish": {
+              "macro_f1": 0.8704396864842835,
+              "fin_risk_recall": 0.8992628992628993,
+              "tech_risk_recall": 0.9582823753227341,
+              "support": 1686
+            },
+            "devanagari_mixed": {
+              "macro_f1": 0.6550254952167291,
+              "fin_risk_recall": 0.8992628992628993,
+              "tech_risk_recall": 0.9582823753227341,
+              "support": 533
+            }
+          },
+          "by_sector": {
+            "Government": {
+              "macro_f1": 0.8910567273305983,
+              "fin_risk_recall": 0.8992628992628993,
+              "support": 31043
+            },
+            "Private": {
+              "macro_f1": 0.906118415009282,
+              "fin_risk_recall": 0.8992628992628993,
+              "support": 11064
+            }
+          },
+          "inference_ms_per_1k": 42.07964201904604,
+          "fit_time_sec": 30.832481622695923
+        },
+        "split_temporal": {
+          "macro_f1": 0.8958388135460829,
+          "weighted_f1": 0.9067581516023417,
+          "accuracy": 0.906857678144583,
+          "macro_pr_auc": 0.9450223982713372,
+          "per_class": {
+            "FIN_RISK": {
+              "precision": 0.7934782608695652,
+              "recall": 0.9026275115919629,
+              "f1": 0.8445408532176428,
+              "pr_auc": 0.9082479972173554,
+              "support": 647
+            },
+            "TECH_RISK": {
+              "precision": 0.9197238500441519,
+              "recall": 0.9591460862285475,
+              "f1": 0.9390213916892058,
+              "pr_auc": 0.9760085920321664,
+              "support": 11945
+            },
+            "UI_SERVICE": {
+              "precision": 0.8931431622301884,
+              "recall": 0.9016014782876501,
+              "f1": 0.8973523889804207,
+              "pr_auc": 0.9433737768587052,
+              "support": 25976
+            },
+            "POSITIVE": {
+              "precision": 0.9194258032976312,
+              "recall": 0.8860716121295186,
+              "f1": 0.9024406202970621,
+              "pr_auc": 0.9524592269771218,
+              "support": 23348
+            }
+          },
+          "confusion_matrix": [
+            [
+              584,
+              25,
+              35,
+              3
+            ],
+            [
+              30,
+              11457,
+              409,
+              49
+            ],
+            [
+              86,
+              709,
+              23420,
+              1761
+            ],
+            [
+              36,
+              266,
+              2358,
+              20688
+            ]
+          ],
+          "by_lang_slice": {
+            "english_only": {
+              "macro_f1": 0.8995107724847744,
+              "fin_risk_recall": 0.9026275115919629,
+              "tech_risk_recall": 0.9591460862285475,
+              "support": 58196
+            },
+            "romanized_hinglish": {
+              "macro_f1": 0.8490913219739689,
+              "fin_risk_recall": 0.9026275115919629,
+              "tech_risk_recall": 0.9591460862285475,
+              "support": 2816
+            },
+            "devanagari_mixed": {
+              "macro_f1": 0.7492417128660119,
+              "fin_risk_recall": 0.9026275115919629,
+              "tech_risk_recall": 0.9591460862285475,
+              "support": 904
+            }
+          },
+          "by_sector": {
+            "Government": {
+              "macro_f1": 0.8898151738014154,
+              "fin_risk_recall": 0.9026275115919629,
+              "support": 50935
+            },
+            "Private": {
+              "macro_f1": 0.906643448391439,
+              "fin_risk_recall": 0.9026275115919629,
+              "support": 10981
+            }
+          },
+          "inference_ms_per_1k": 35.977708607174655,
+          "fit_time_sec": 29.539467811584473
+        }
+      }
+    },
+    "logreg_clean_balanced": {
+      "splits": {
+        "split_stratified": {
+          "macro_f1": 0.897466337533059,
+          "weighted_f1": 0.9127330902978922,
+          "accuracy": 0.912746099223407,
+          "macro_pr_auc": 0.9482352934744387,
+          "per_class": {
+            "FIN_RISK": {
+              "precision": 0.7787234042553192,
+              "recall": 0.8992628992628993,
+              "f1": 0.8346636259977195,
+              "pr_auc": 0.9079237188397218,
+              "support": 407
+            },
+            "TECH_RISK": {
+              "precision": 0.9219384413883431,
+              "recall": 0.9565158309552928,
+              "f1": 0.9389088968920901,
+              "pr_auc": 0.9771435260144161,
+              "support": 7359
+            },
+            "UI_SERVICE": {
+              "precision": 0.9005603842634949,
+              "recall": 0.9031943568274359,
+              "f1": 0.9018754473872584,
+              "pr_auc": 0.9480107586796609,
+              "support": 17437
+            },
+            "POSITIVE": {
+              "precision": 0.9252149691171128,
+              "recall": 0.903868906767629,
+              "f1": 0.9144173798551679,
+              "pr_auc": 0.9598631703639564,
+              "support": 16904
+            }
+          },
+          "confusion_matrix": [
+            [
+              366,
+              16,
+              22,
+              3
+            ],
+            [
+              14,
+              7039,
+              270,
+              36
+            ],
+            [
+              67,
+              425,
+              15749,
+              1196
+            ],
+            [
+              23,
+              155,
+              1447,
+              15279
+            ]
+          ],
+          "by_lang_slice": {
+            "english_only": {
+              "macro_f1": 0.9013932305499084,
+              "fin_risk_recall": 0.8992628992628993,
+              "tech_risk_recall": 0.9565158309552928,
+              "support": 39888
+            },
+            "romanized_hinglish": {
+              "macro_f1": 0.8647593661098518,
+              "fin_risk_recall": 0.8992628992628993,
+              "tech_risk_recall": 0.9565158309552928,
+              "support": 1686
+            },
+            "devanagari_mixed": {
+              "macro_f1": 0.6730740088145228,
+              "fin_risk_recall": 0.8992628992628993,
+              "tech_risk_recall": 0.9565158309552928,
+              "support": 533
+            }
+          },
+          "by_sector": {
+            "Government": {
+              "macro_f1": 0.8925736236072926,
+              "fin_risk_recall": 0.8992628992628993,
+              "support": 31043
+            },
+            "Private": {
+              "macro_f1": 0.9045176436606236,
+              "fin_risk_recall": 0.8992628992628993,
+              "support": 11064
+            }
+          },
+          "inference_ms_per_1k": 39.5875119006741,
+          "fit_time_sec": 34.97114086151123
+        },
+        "split_temporal": {
+          "macro_f1": 0.892486621166492,
+          "weighted_f1": 0.9059933562998818,
+          "accuracy": 0.9060662833516377,
+          "macro_pr_auc": 0.9454900403544575,
+          "per_class": {
+            "FIN_RISK": {
+              "precision": 0.7762982689747004,
+              "recall": 0.9010819165378671,
+              "f1": 0.8340486409155937,
+              "pr_auc": 0.9105574767091429,
+              "support": 647
+            },
+            "TECH_RISK": {
+              "precision": 0.9164195849026364,
+              "recall": 0.9573880284637923,
+              "f1": 0.9364559449721586,
+              "pr_auc": 0.9755142488936647,
+              "support": 11945
+            },
+            "UI_SERVICE": {
+              "precision": 0.8915442575538474,
+              "recall": 0.901909454881429,
+              "f1": 0.8966969035863284,
+              "pr_auc": 0.943261350287219,
+              "support": 25976
+            },
+            "POSITIVE": {
+              "precision": 0.9216797572295609,
+              "recall": 0.8845725543943807,
+              "f1": 0.9027449951918874,
+              "pr_auc": 0.9526270855278036,
+              "support": 23348
+            }
+          },
+          "confusion_matrix": [
+            [
+              583,
+              24,
+              38,
+              2
+            ],
+            [
+              31,
+              11436,
+              421,
+              57
+            ],
+            [
+              102,
+              750,
+              23428,
+              1696
+            ],
+            [
+              35,
+              269,
+              2391,
+              20653
+            ]
+          ],
+          "by_lang_slice": {
+            "english_only": {
+              "macro_f1": 0.8967017701631442,
+              "fin_risk_recall": 0.9010819165378671,
+              "tech_risk_recall": 0.9573880284637923,
+              "support": 58196
+            },
+            "romanized_hinglish": {
+              "macro_f1": 0.8420222685447527,
+              "fin_risk_recall": 0.9010819165378671,
+              "tech_risk_recall": 0.9573880284637923,
+              "support": 2816
+            },
+            "devanagari_mixed": {
+              "macro_f1": 0.7310024111927057,
+              "fin_risk_recall": 0.9010819165378671,
+              "tech_risk_recall": 0.9573880284637923,
+              "support": 904
+            }
+          },
+          "by_sector": {
+            "Government": {
+              "macro_f1": 0.887853379079268,
+              "fin_risk_recall": 0.9010819165378671,
+              "support": 50935
+            },
+            "Private": {
+              "macro_f1": 0.900612913452282,
+              "fin_risk_recall": 0.9010819165378671,
+              "support": 10981
+            }
+          },
+          "inference_ms_per_1k": 46.56391170291493,
+          "fit_time_sec": 31.713048458099365
+        }
+      }
+    },
+    "logreg_clean_unweighted": {
+      "splits": {
+        "split_stratified": {
+          "macro_f1": 0.8600968347062364,
+          "weighted_f1": 0.9088099452366876,
+          "accuracy": 0.909041252048353,
+          "macro_pr_auc": 0.9385495572056618,
+          "per_class": {
+            "FIN_RISK": {
+              "precision": 0.9414225941422594,
+              "recall": 0.5528255528255528,
+              "f1": 0.6965944272445821,
+              "pr_auc": 0.8657918249172522,
+              "support": 407
+            },
+            "TECH_RISK": {
+              "precision": 0.9529445315842008,
+              "recall": 0.9081396928930561,
+              "f1": 0.9300027831895352,
+              "pr_auc": 0.9783734010964975,
+              "support": 7359
+            },
+            "UI_SERVICE": {
+              "precision": 0.8798859711638616,
+              "recall": 0.9204565005448185,
+              "f1": 0.8997141095352879,
+              "pr_auc": 0.949509714784262,
+              "support": 17437
+            },
+            "POSITIVE": {
+              "precision": 0.9220536896593234,
+              "recall": 0.9062352106010412,
+              "f1": 0.9140760188555404,
+              "pr_auc": 0.9605232880246355,
+              "support": 16904
+            }
+          },
+          "confusion_matrix": [
+            [
+              225,
+              33,
+              133,
+              16
+            ],
+            [
+              2,
+              6683,
+              588,
+              86
+            ],
+            [
+              2,
+              192,
+              16050,
+              1193
+            ],
+            [
+              10,
+              105,
+              1470,
+              15319
+            ]
+          ],
+          "by_lang_slice": {
+            "english_only": {
+              "macro_f1": 0.8685926439812548,
+              "fin_risk_recall": 0.5528255528255528,
+              "tech_risk_recall": 0.9081396928930561,
+              "support": 39888
+            },
+            "romanized_hinglish": {
+              "macro_f1": 0.7484287478885279,
+              "fin_risk_recall": 0.5528255528255528,
+              "tech_risk_recall": 0.9081396928930561,
+              "support": 1686
+            },
+            "devanagari_mixed": {
+              "macro_f1": 0.5589410070131322,
+              "fin_risk_recall": 0.5528255528255528,
+              "tech_risk_recall": 0.9081396928930561,
+              "support": 533
+            }
+          },
+          "by_sector": {
+            "Government": {
+              "macro_f1": 0.8423640310065147,
+              "fin_risk_recall": 0.5528255528255528,
+              "support": 31043
+            },
+            "Private": {
+              "macro_f1": 0.8831719335613897,
+              "fin_risk_recall": 0.5528255528255528,
+              "support": 11064
+            }
+          },
+          "inference_ms_per_1k": 41.25167437551209,
+          "fit_time_sec": 34.48740291595459
+        },
+        "split_temporal": {
+          "macro_f1": 0.8464761303496674,
+          "weighted_f1": 0.9024011258497606,
+          "accuracy": 0.9027876477808644,
+          "macro_pr_auc": 0.9364804935669722,
+          "per_class": {
+            "FIN_RISK": {
+              "precision": 0.9585798816568047,
+              "recall": 0.500772797527048,
+              "f1": 0.6578680203045685,
+              "pr_auc": 0.8703946134834628,
+              "support": 647
+            },
+            "TECH_RISK": {
+              "precision": 0.9540007049700387,
+              "recall": 0.9063206362494768,
+              "f1": 0.929549650109475,
+              "pr_auc": 0.9769029444930031,
+              "support": 11945
+            },
+            "UI_SERVICE": {
+              "precision": 0.8700911832019472,
+              "recall": 0.9220434246997228,
+              "f1": 0.8953142814421621,
+              "pr_auc": 0.9449974357354254,
+              "support": 25976
+            },
+            "POSITIVE": {
+              "precision": 0.9160022904461965,
+              "recall": 0.8906972759979441,
+              "f1": 0.9031725695424638,
+              "pr_auc": 0.953626980555997,
+              "support": 23348
+            }
+          },
+          "confusion_matrix": [
+            [
+              324,
+              55,
+              235,
+              33
+            ],
+            [
+              2,
+              10826,
+              990,
+              127
+            ],
+            [
+              2,
+              276,
+              23951,
+              1747
+            ],
+            [
+              10,
+              191,
+              2351,
+              20796
+            ]
+          ],
+          "by_lang_slice": {
+            "english_only": {
+              "macro_f1": 0.8551164292893588,
+              "fin_risk_recall": 0.500772797527048,
+              "tech_risk_recall": 0.9063206362494768,
+              "support": 58196
+            },
+            "romanized_hinglish": {
+              "macro_f1": 0.7416569429418007,
+              "fin_risk_recall": 0.500772797527048,
+              "tech_risk_recall": 0.9063206362494768,
+              "support": 2816
+            },
+            "devanagari_mixed": {
+              "macro_f1": 0.5941278112018336,
+              "fin_risk_recall": 0.500772797527048,
+              "tech_risk_recall": 0.9063206362494768,
+              "support": 904
+            }
+          },
+          "by_sector": {
+            "Government": {
+              "macro_f1": 0.8390023283955659,
+              "fin_risk_recall": 0.500772797527048,
+              "support": 50935
+            },
+            "Private": {
+              "macro_f1": 0.8572412872930206,
+              "fin_risk_recall": 0.500772797527048,
+              "support": 10981
+            }
+          },
+          "inference_ms_per_1k": 42.1677774618713,
+          "fit_time_sec": 33.70302391052246
+        }
+      }
+    },
+    "linearsvm_word_char_balanced": {
+      "splits": {
+        "split_stratified": {
+          "macro_f1": 0.9063087500904112,
+          "weighted_f1": 0.9157755074816326,
+          "accuracy": 0.9156909777471679,
+          "macro_pr_auc": 0.9589136971257175,
+          "per_class": {
+            "FIN_RISK": {
+              "precision": 0.9365994236311239,
+              "recall": 0.7985257985257985,
+              "f1": 0.8620689655172413,
+              "pr_auc": 0.9394447784220125,
+              "support": 407
+            },
+            "TECH_RISK": {
+              "precision": 0.9503811503811503,
+              "recall": 0.9317842098111156,
+              "f1": 0.9409908055441196,
+              "pr_auc": 0.9833710336207796,
+              "support": 7359
+            },
+            "UI_SERVICE": {
+              "precision": 0.8893062306672559,
+              "recall": 0.923323966278603,
+              "f1": 0.9059958920683154,
+              "pr_auc": 0.9518208046421623,
+              "support": 17437
+            },
+            "POSITIVE": {
+              "precision": 0.9290797396752022,
+              "recall": 0.9036322763842878,
+              "f1": 0.9161793372319688,
+              "pr_auc": 0.9610181718179157,
+              "support": 16904
+            }
+          },
+          "confusion_matrix": [
+            [
+              325,
+              23,
+              54,
+              5
+            ],
+            [
+              2,
+              6857,
+              454,
+              46
+            ],
+            [
+              3,
+              219,
+              16100,
+              1115
+            ],
+            [
+              17,
+              116,
+              1496,
+              15275
+            ]
+          ],
+          "by_lang_slice": {
+            "english_only": {
+              "macro_f1": 0.9096966380849325,
+              "fin_risk_recall": 0.7985257985257985,
+              "tech_risk_recall": 0.9317842098111156,
+              "support": 39888
+            },
+            "romanized_hinglish": {
+              "macro_f1": 0.8648954431424415,
+              "fin_risk_recall": 0.7985257985257985,
+              "tech_risk_recall": 0.9317842098111156,
+              "support": 1686
+            },
+            "devanagari_mixed": {
+              "macro_f1": 0.6702128820246049,
+              "fin_risk_recall": 0.7985257985257985,
+              "tech_risk_recall": 0.9317842098111156,
+              "support": 533
+            }
+          },
+          "by_sector": {
+            "Government": {
+              "macro_f1": 0.8943787676614922,
+              "fin_risk_recall": 0.7985257985257985,
+              "support": 31043
+            },
+            "Private": {
+              "macro_f1": 0.9223925175991284,
+              "fin_risk_recall": 0.7985257985257985,
+              "support": 11064
+            }
+          },
+          "inference_ms_per_1k": 347.1747311472901,
+          "fit_time_sec": 310.5128355026245
+        },
+        "split_temporal": {
+          "macro_f1": 0.8988655411907105,
+          "weighted_f1": 0.9104308120014728,
+          "accuracy": 0.9103947283416242,
+          "macro_pr_auc": 0.953362698542936,
+          "per_class": {
+            "FIN_RISK": {
+              "precision": 0.9264705882352942,
+              "recall": 0.7789799072642968,
+              "f1": 0.8463476070528967,
+              "pr_auc": 0.9301826935287437,
+              "support": 647
+            },
+            "TECH_RISK": {
+              "precision": 0.949893481039625,
+              "recall": 0.9331938049393051,
+              "f1": 0.9414695945945946,
+              "pr_auc": 0.9821528488682759,
+              "support": 11945
+            },
+            "UI_SERVICE": {
+              "precision": 0.8837200723060464,
+              "recall": 0.9221974129966123,
+              "f1": 0.9025488386112315,
+              "pr_auc": 0.9471096278584185,
+              "support": 25976
+            },
+            "POSITIVE": {
+              "precision": 0.9215268530847759,
+              "recall": 0.8892410484838101,
+              "f1": 0.9050961245041196,
+              "pr_auc": 0.9540056239163055,
+              "support": 23348
+            }
+          },
+          "confusion_matrix": [
+            [
+              504,
+              37,
+              100,
+              6
+            ],
+            [
+              3,
+              11147,
+              722,
+              73
+            ],
+            [
+              11,
+              321,
+              23955,
+              1689
+            ],
+            [
+              26,
+              230,
+              2330,
+              20762
+            ]
+          ],
+          "by_lang_slice": {
+            "english_only": {
+              "macro_f1": 0.9034395302563478,
+              "fin_risk_recall": 0.7789799072642968,
+              "tech_risk_recall": 0.9331938049393051,
+              "support": 58196
+            },
+            "romanized_hinglish": {
+              "macro_f1": 0.8419271464640902,
+              "fin_risk_recall": 0.7789799072642968,
+              "tech_risk_recall": 0.9331938049393051,
+              "support": 2816
+            },
+            "devanagari_mixed": {
+              "macro_f1": 0.7089960482507767,
+              "fin_risk_recall": 0.7789799072642968,
+              "tech_risk_recall": 0.9331938049393051,
+              "support": 904
+            }
+          },
+          "by_sector": {
+            "Government": {
+              "macro_f1": 0.892070023975619,
+              "fin_risk_recall": 0.7789799072642968,
+              "support": 50935
+            },
+            "Private": {
+              "macro_f1": 0.9100735891533277,
+              "fin_risk_recall": 0.7789799072642968,
+              "support": 10981
+            }
+          },
+          "inference_ms_per_1k": 224.9321184984527,
+          "fit_time_sec": 240.9423053264618
+        }
+      }
+    }
+  },
+  "inputs": {
+    "data": "data/processed/train_val_labeled.parquet"
+  }
+}
