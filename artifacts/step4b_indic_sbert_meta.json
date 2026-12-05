@@ -1,0 +1,50 @@
+﻿{
+  "model_name": "l3cube-pune/indic-sentence-bert-nli",
+  "pooling": "attention_masked_mean_l2_normalized",
+  "max_length": 128,
+  "batch_size": 256,
+  "dtype": "float16",
+  "shape": [
+    280712,
+    768
+  ],
+  "gpu": "Tesla T4",
+  "elapsed_seconds": 160.68,
+  "rows_per_second": 1747.0,
+  "nan_count": 0,
+  "inf_count": 0,
+  "l2_norm_mean_1k": 1.0,
+  "pairwise_cosine_mean_1k": 0.3132,
+  "pairwise_cosine_std_1k": 0.1613,
+  "bakeoff_selection_15k": {
+    "indic-sbert-nli": {
+      "cos_mean": 0.2792,
+      "cos_std": 0.1627,
+      "macro_f1": 0.6146,
+      "fin_rec": 0.7077,
+      "hing_f1": 0.5616,
+      "deva_f1": 0.4869
+    },
+    "multilingual-e5-base": {
+      "cos_mean": 0.7965,
+      "cos_std": 0.0366,
+      "macro_f1": 0.6243,
+      "fin_rec": 0.7231,
+      "hing_f1": 0.5035,
+      "deva_f1": 0.5206
+    },
+    "mpnet-multilingual-v2": {
+      "cos_mean": 0.2522,
+      "cos_std": 0.1726,
+      "macro_f1": 0.5979,
+      "fin_rec": 0.6462,
+      "hing_f1": 0.4892,
+      "deva_f1": 0.5202
+    },
+    "vanilla-muril-base-cased": {
+      "cos_mean": 0.9929,
+      "cos_std": 0.0025,
+      "note": "collapsed narrow-cone anisotropy"
+    }
+  }
+}

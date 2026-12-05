@@ -1,0 +1,18 @@
+﻿{
+  "model_name": "google/muril-base-cased",
+  "pooling": "attention_masked_mean",
+  "max_length": 128,
+  "batch_size": 256,
+  "dtype": "float16",
+  "shape": [
+    280712,
+    768
+  ],
+  "gpu": "Tesla T4",
+  "elapsed_seconds": 164.65,
+  "rows_per_second": 1704.9,
+  "nan_count": 0,
+  "inf_count": 0,
+  "l2_norm_mean": 0.6284,
+  "l2_norm_std": 0.0035
+}
