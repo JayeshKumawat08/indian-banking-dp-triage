@@ -1,0 +1,18 @@
+\begin{table*}[t]
+\centering
+\footnotesize
+\caption{Step 4B frozen-encoder bake-off on a 15k stratified sample.}
+\label{tab:backbone_bakeoff}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrrrl}
+\toprule
+Encoder & CosMean & CosStd & Macro-F1 & FIN\_RISK Rec & Hinglish F1 & Devanagari F1 & Selection Status \\
+\midrule
+Indic-SBERT-NLI & 0.279 & 0.163 & 0.615 & 0.708 & \textbf{0.562} & 0.487 & Selected \\
+Multilingual-E5-Base & 0.797 & 0.037 & \textbf{0.624} & \textbf{0.723} & 0.504 & \textbf{0.521} & Not selected \\
+MPNet-Multilingual-v2 & 0.252 & 0.173 & 0.598 & 0.646 & 0.489 & 0.520 & Not selected \\
+Vanilla MuRIL & 0.993 & 0.003 & -- & -- & -- & -- & Rejected (collapsed narrow-cone anisotropy) \\
+\bottomrule
+\multicolumn{8}{l}{\scriptsize Note: Vanilla google/muril-base-cased raw mean-pooled embeddings: L2 norm 0.6284 $\pm$ 0.0035; cosine statistics on 1k-pair samples.} \\
+\end{tabular}
+\end{table*}

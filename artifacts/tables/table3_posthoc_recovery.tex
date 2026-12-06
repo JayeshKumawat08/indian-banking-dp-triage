@@ -1,0 +1,26 @@
+\begin{table*}[t]
+\centering
+\footnotesize
+\caption{Step 4D post-hoc FIN\_RISK threshold calibration on the validation holdout half.}
+\label{tab:posthoc_recovery}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrlrrrrrrrrrr}
+\toprule
+Model & $\epsilon$ & Rule & Threshold & Flag Rate \% & Macro-F1 & FIN Prec & FIN Rec & Eng Rec & Hing Rec & Deva Rec [n=3] & Govt Rec & Pvt Rec \\
+\midrule
+Non-Priv & $\infty$ & argmax & -- & 3.35 & 0.698 & 0.226 & \textbf{0.783} & 0.788 & 0.813 & 0.333 & 0.737 & 0.847 \\
+Non-Priv & $\infty$ & F1-opt & 0.9211 & 0.95 & \textbf{0.749} & 0.542 & 0.537 & 0.560 & 0.375 & 0.000 & 0.475 & 0.624 \\
+Non-Priv & $\infty$ & F2-opt & 0.8373 & 1.41 & 0.741 & 0.429 & 0.626 & 0.641 & 0.563 & 0.000 & 0.585 & 0.682 \\
+$\epsilon$=8.0 & 8.01 & argmax & -- & 0.37 & 0.716 & 0.714 & 0.271 & 0.288 & 0.125 & 0.000 & 0.237 & 0.318 \\
+$\epsilon$=8.0 & 8.01 & F1-opt & 0.0743 & 0.89 & \textbf{0.727} & 0.460 & 0.424 & 0.446 & 0.250 & 0.000 & 0.347 & 0.529 \\
+$\epsilon$=8.0 & 8.01 & F2-opt & 0.0245 & 1.48 & 0.718 & 0.337 & \textbf{0.517} & 0.538 & 0.375 & 0.000 & 0.458 & 0.600 \\
+$\epsilon$=3.0 & 3.01 & argmax & -- & 0.30 & 0.698 & 0.703 & 0.222 & 0.245 & 0.000 & 0.000 & 0.178 & 0.282 \\
+$\epsilon$=3.0 & 3.01 & F1-opt & 0.1129 & 0.68 & \textbf{0.725} & 0.538 & 0.379 & 0.397 & 0.250 & 0.000 & 0.322 & 0.459 \\
+$\epsilon$=3.0 & 3.01 & F2-opt & 0.0158 & 1.81 & 0.708 & 0.296 & \textbf{0.557} & 0.576 & 0.375 & 0.333 & 0.500 & 0.635 \\
+$\epsilon$=1.0 & 1.00 & argmax & -- & 0.17 & 0.656 & 0.667 & 0.118 & 0.130 & 0.000 & 0.000 & 0.085 & 0.165 \\
+$\epsilon$=1.0 & 1.00 & F1-opt & 0.0452 & 0.91 & \textbf{0.713} & 0.443 & 0.419 & 0.435 & 0.313 & 0.000 & 0.356 & 0.506 \\
+$\epsilon$=1.0 & 1.00 & F2-opt & 0.0166 & 1.87 & 0.700 & 0.290 & \textbf{0.562} & 0.576 & 0.438 & 0.333 & 0.492 & 0.659 \\
+\bottomrule
+\multicolumn{13}{l}{\scriptsize Note: Holdout n=21,054; thresholds chosen on the disjoint calibration half (n=21,053). Locked full-validation F2 thresholds for Step 5: Non-Priv 0.7653; $\epsilon$=8.0 0.0245; $\epsilon$=3.0 0.0168; $\epsilon$=1.0 0.0177.} \\
+\end{tabular}
+\end{table*}

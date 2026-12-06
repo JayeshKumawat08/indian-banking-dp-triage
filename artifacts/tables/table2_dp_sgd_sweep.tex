@@ -1,0 +1,23 @@
+\begin{table*}[t]
+\centering
+\footnotesize
+\caption{Step 4C DP-SGD privacy–utility–fairness sweep (δ = 1e-6, C = 1.0, PRV accountant).}
+\label{tab:dp_sgd_sweep}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llrrrrrrrr}
+\toprule
+Model & Split & $\epsilon$ Spent & Noise $\sigma$ & Macro-F1 & FIN\_RISK Rec & FIN\_RISK PR-AUC & Hinglish F1 & Devanagari F1 & Fit Time (s) \\
+\midrule
+Non-Priv (balanced) & Stratified & $\infty$ & -- & 0.696 & \textbf{0.791} & 0.551 & 0.615 & 0.512 & 50.1 \\
+DP $\epsilon$=8 (balanced) & Stratified & 8.01 & 0.550 & 0.714 & 0.275 & 0.442 & 0.563 & 0.480 & 475.4 \\
+DP $\epsilon$=3 (balanced) & Stratified & 3.01 & 0.736 & 0.696 & 0.221 & 0.422 & 0.539 & 0.483 & 465.4 \\
+DP $\epsilon$=1 (balanced) & Stratified & 1.00 & 1.152 & 0.656 & 0.123 & 0.385 & 0.521 & 0.464 & 466.0 \\
+Non-Priv (unweighted) & Stratified & $\infty$ & -- & \textbf{0.746} & 0.388 & \textbf{0.578} & \textbf{0.635} & \textbf{0.521} & 48.7 \\
+DP $\epsilon$=3 (unweighted) & Stratified & 3.01 & 0.736 & 0.676 & 0.160 & 0.409 & 0.519 & 0.493 & 457.7 \\
+Non-Priv (balanced) & 2026 Temporal & $\infty$ & -- & \textbf{0.711} & \textbf{0.765} & \textbf{0.548} & \textbf{0.618} & \textbf{0.564} & 45.6 \\
+DP $\epsilon$=8 (balanced) & 2026 Temporal & 8.00 & 0.556 & 0.699 & 0.246 & 0.431 & 0.559 & 0.491 & 399.3 \\
+DP $\epsilon$=3 (balanced) & 2026 Temporal & 3.00 & 0.747 & 0.671 & 0.164 & 0.397 & 0.530 & 0.484 & 275.5 \\
+DP $\epsilon$=1 (balanced) & 2026 Temporal & 0.99 & 1.187 & 0.639 & 0.088 & 0.348 & 0.505 & 0.486 & 342.4 \\
+\bottomrule
+\end{tabular}
+\end{table*}
