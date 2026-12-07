@@ -1,0 +1,260 @@
+{
+  "resolve_policy": "adjudicated",
+  "sample_sizes": {
+    "n_gold": 300,
+    "n_double_annotated": 100,
+    "n_pii_positives": 13,
+    "n_pii_sample": 100
+  },
+  "inputs": {
+    "gold_to_annotate.csv": "data/processed/gold_to_annotate.csv",
+    "gold_annotator_2.csv": "data/processed/gold_annotator_2.csv",
+    "pii_positives_to_verify.csv": "data/processed/pii_positives_to_verify.csv",
+    "pii_audit_to_verify.csv": "data/processed/pii_audit_to_verify.csv",
+    "gold_disagreements_to_adjudicate.csv": "data/processed/gold_disagreements_to_adjudicate.csv"
+  },
+  "agreement": {
+    "n": 100,
+    "agree": 91,
+    "raw_agreement": 0.91,
+    "cohen_kappa": 0.8602267432831185,
+    "per_class": {
+      "FIN_RISK": {
+        "kappa": 0.6621621621621622,
+        "f1_agreement": 0.6666666666666666,
+        "annotator_1_count": 1,
+        "annotator_2_count": 2
+      },
+      "TECH_RISK": {
+        "kappa": 0.8336106489184691,
+        "f1_agreement": 0.9,
+        "annotator_1_count": 42,
+        "annotator_2_count": 38
+      },
+      "UI_SERVICE": {
+        "kappa": 0.7968855788761002,
+        "f1_agreement": 0.8333333333333334,
+        "annotator_1_count": 17,
+        "annotator_2_count": 19
+      },
+      "POSITIVE": {
+        "kappa": 0.9377593360995851,
+        "f1_agreement": 0.9629629629629629,
+        "annotator_1_count": 40,
+        "annotator_2_count": 41
+      }
+    },
+    "confusion_matrix": {
+      "rows": "annotator_1",
+      "cols": "annotator_2",
+      "labels": [
+        "FIN_RISK",
+        "TECH_RISK",
+        "UI_SERVICE",
+        "POSITIVE"
+      ],
+      "matrix": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          36,
+          3,
+          2
+        ],
+        [
+          0,
+          2,
+          15,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          39
+        ]
+      ]
+    },
+    "cohen_kappa_ci95": [
+      0.7716130128338433,
+      0.9376570740257284
+    ],
+    "bootstrap": {
+      "iterations": 1000,
+      "seed": 42,
+      "scheme": "paired, stratified by annotator_1"
+    },
+    "status": "PASS"
+  },
+  "adjudication": {
+    "disagreements": 9,
+    "adjudicated": 9,
+    "adjudicated_label_distribution": {
+      "FIN_RISK": 1,
+      "TECH_RISK": 6,
+      "UI_SERVICE": 2
+    },
+    "sides_with_annotator_1": 4,
+    "sides_with_annotator_2": 5
+  },
+  "gold": {
+    "path": "data/processed/gold_test_final.parquet",
+    "sha256": "d88692820c4b5479ffc44286b0493663451095eb88c47360185ea7ae8ff4e0cc",
+    "rows": 300,
+    "class_distribution": {
+      "FIN_RISK": 9,
+      "TECH_RISK": 124,
+      "UI_SERVICE": 59,
+      "POSITIVE": 108
+    },
+    "label_source_distribution": {
+      "double_adjudicated": 9,
+      "double_agreed": 91,
+      "single_annotator": 200
+    },
+    "sector_distribution": {
+      "Government": 221,
+      "Private": 79
+    },
+    "lang_slice_distribution": {
+      "devanagari_mixed": 2,
+      "english_only": 284,
+      "romanized_hinglish": 14
+    },
+    "class_by_lang_slice": {
+      "devanagari_mixed": {
+        "FIN_RISK": 0,
+        "TECH_RISK": 0,
+        "UI_SERVICE": 0,
+        "POSITIVE": 2
+      },
+      "english_only": {
+        "FIN_RISK": 5,
+        "TECH_RISK": 118,
+        "UI_SERVICE": 57,
+        "POSITIVE": 104
+      },
+      "romanized_hinglish": {
+        "FIN_RISK": 4,
+        "TECH_RISK": 6,
+        "UI_SERVICE": 2,
+        "POSITIVE": 2
+      }
+    }
+  },
+  "pii_audit": {
+    "positives": {
+      "n": 13,
+      "tp": 13,
+      "fp": 0,
+      "partial_missed": 0,
+      "precision": {
+        "k": 13,
+        "n": 13,
+        "rate": 1.0,
+        "ci95_wilson": [
+          0.7719046248681998,
+          1.0
+        ]
+      },
+      "by_detected_pii_types": {
+        "CARD_OR_ACC": {
+          "k": 1,
+          "n": 1,
+          "rate": 1.0,
+          "ci95_wilson": [
+            0.2065493117918027,
+            1.0
+          ],
+          "fp": 0,
+          "partial_missed": 0
+        },
+        "EMAIL": {
+          "k": 2,
+          "n": 2,
+          "rate": 1.0,
+          "ci95_wilson": [
+            0.3423802239546494,
+            1.0
+          ],
+          "fp": 0,
+          "partial_missed": 0
+        },
+        "EMAIL,UTR": {
+          "k": 1,
+          "n": 1,
+          "rate": 1.0,
+          "ci95_wilson": [
+            0.2065493117918027,
+            1.0
+          ],
+          "fp": 0,
+          "partial_missed": 0
+        },
+        "UPI_VPA": {
+          "k": 2,
+          "n": 2,
+          "rate": 1.0,
+          "ci95_wilson": [
+            0.3423802239546494,
+            1.0
+          ],
+          "fp": 0,
+          "partial_missed": 0
+        },
+        "UTR": {
+          "k": 7,
+          "n": 7,
+          "rate": 1.0,
+          "ci95_wilson": [
+            0.6456695613241317,
+            1.0
+          ],
+          "fp": 0,
+          "partial_missed": 0
+        }
+      }
+    },
+    "unflagged_sample": {
+      "n": 100,
+      "fn": 1,
+      "tn": 99,
+      "unexpected_fp": 0,
+      "missed_pii_rate": {
+        "k": 1,
+        "n": 100,
+        "rate": 0.01,
+        "ci95_wilson": [
+          0.0017674320446096452,
+          0.05448619674900669
+        ]
+      },
+      "strata": {
+        "contains_digit_or_at": {
+          "k": 0,
+          "n": 50,
+          "rate": 0.0,
+          "ci95_wilson": [
+            0.0,
+            0.07134760017861413
+          ]
+        },
+        "no_digit_or_at": {
+          "k": 1,
+          "n": 50,
+          "rate": 0.02,
+          "ci95_wilson": [
+            0.003539259232504602,
+            0.10495443693896496
+          ]
+        }
+      }
+    },
+    "wilson_z": 1.959964
+  }
+}

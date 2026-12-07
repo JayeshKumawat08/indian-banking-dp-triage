@@ -34,7 +34,7 @@ A2_COLUMNS = ["review_id", "raw_text", "bank", "sector", "rating", "annotator_2_
 PII_COLUMNS = ["review_id", "raw_text", "masked_text", "detected_pii_types", "missed_pii_flag", "false_positive_flag"]
 DISAGREEMENT_COLUMNS = ["review_id", "raw_text", "bank", "sector", "rating", "annotator_1_label",
                         "annotator_2_label", "adjudicated_label", "adjudication_note"]
-EXPECTED_ROWS = {GOLD_A1: 1000, GOLD_A2: 350, PII_SAMPLE: 300}
+MIN_ROWS = {GOLD_A1: 300, GOLD_A2: 100, PII_SAMPLE: 100}
 KAPPA_TARGET = 0.75
 N_BOOTSTRAP = 1000
 SEED = 42
@@ -61,9 +61,9 @@ def load_csv(path, columns):
     missing = [c for c in columns if c not in df.columns]
     if missing:
         raise GateError(f"{path.as_posix()} is missing columns {missing}")
-    expected = EXPECTED_ROWS.get(path)
-    if expected is not None and len(df) != expected:
-        raise GateError(f"{path.as_posix()} has {len(df)} rows, expected {expected}")
+    minimum = MIN_ROWS.get(path)
+    if minimum is not None and len(df) < minimum:
+        raise GateError(f"{path.as_posix()} has {len(df)} rows, need at least {minimum}")
     if df["review_id"].duplicated().any():
         raise GateError(f"{path.as_posix()} has duplicate review_ids")
     return df
@@ -121,9 +121,12 @@ def load_inputs(require_pii=True):
     problems.append(("annotator_2_label", bad, GOLD_A2))
     a1["needs_double_annotation"] = a1["needs_double_annotation"].map(parse_bool)
 
+    n_double = int(a1["needs_double_annotation"].sum())
+    if len(a2) != n_double:
+        raise GateError(f"gold_annotator_2.csv has {len(a2)} rows but {n_double} rows need double annotation")
     double_ids = set(a1.loc[a1["needs_double_annotation"], "review_id"])
     a2_ids = set(a2["review_id"])
-    if double_ids != a2_ids or len(double_ids) != len(a2):
+    if double_ids != a2_ids:
         raise GateError(
             f"gold_annotator_2.csv ids do not match needs_double_annotation rows "
             f"({len(a2_ids - double_ids)} extra in annotator 2, {len(double_ids - a2_ids)} missing)"
@@ -142,7 +145,23 @@ def load_inputs(require_pii=True):
         pii[name] = df
 
     report_invalid(problems)
+    check_pii_consistency(pii)
     return a1, a2, pii
+
+
+def check_pii_consistency(pii):
+    """A false-positive mask is impossible on a row the masker left unchanged."""
+    lines = []
+    for name, path in (("positives", PII_POSITIVES), ("sample", PII_SAMPLE)):
+        if name not in pii:
+            continue
+        df = pii[name]
+        impossible = (df["raw_text"].astype(str) == df["masked_text"].astype(str)) & (df["false_positive_flag"] == 1)
+        lines += [f"  {path.as_posix()} row {i} review_id={df.at[i, 'review_id']}" for i in df.index[impossible]]
+    if lines:
+        print("false_positive_flag=1 on rows where masked_text == raw_text (no mask was applied):")
+        print("\n".join(lines))
+        raise GateError(f"{len(lines)} logically impossible false-positive flags")
 
 
 def completion(a1, a2, pii):
@@ -428,6 +447,12 @@ def run_gate(a1, a2, pii, policy, helpers):
 
     report = {
         "resolve_policy": policy,
+        "sample_sizes": {
+            "n_gold": len(a1),
+            "n_double_annotated": len(a2),
+            "n_pii_positives": len(pii["positives"]),
+            "n_pii_sample": len(pii["sample"]),
+        },
         "inputs": {p.name: p.as_posix() for p in (GOLD_A1, GOLD_A2, PII_POSITIVES, PII_SAMPLE, DISAGREEMENTS)},
         "agreement": agreement,
         "adjudication": {

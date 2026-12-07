@@ -234,3 +234,6 @@ mlruns/
 *.onnx
 .env
 .venv/
+
+*.npy
+*.npz
