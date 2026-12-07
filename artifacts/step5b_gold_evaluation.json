@@ -1,0 +1,2957 @@
+{
+  "classes": [
+    "FIN_RISK",
+    "TECH_RISK",
+    "UI_SERVICE",
+    "POSITIVE"
+  ],
+  "gates": {
+    "sha256": {
+      "path": "data/processed/gold_test_final.parquet",
+      "recorded": "d88692820c4b5479ffc44286b0493663451095eb88c47360185ea7ae8ff4e0cc",
+      "actual": "d88692820c4b5479ffc44286b0493663451095eb88c47360185ea7ae8ff4e0cc",
+      "status": "PASS"
+    },
+    "class_counts": {
+      "status": "PASS",
+      "expected": {
+        "FIN_RISK": 9,
+        "TECH_RISK": 124,
+        "UI_SERVICE": 59,
+        "POSITIVE": 108
+      },
+      "actual": {
+        "FIN_RISK": 9,
+        "TECH_RISK": 124,
+        "UI_SERVICE": 59,
+        "POSITIVE": 108
+      }
+    },
+    "zero_leakage": {
+      "status": "PASS",
+      "gold_rows": 300,
+      "checks": [
+        {
+          "source": "data/processed/train_val_labeled.parquet[split_stratified==train]",
+          "kind": "review_id",
+          "rows": 238605,
+          "overlap": 0,
+          "overlap_ids": []
+        },
+        {
+          "source": "data/processed/train_val_labeled.parquet[split_stratified==val]",
+          "kind": "review_id",
+          "rows": 42107,
+          "overlap": 0,
+          "overlap_ids": []
+        },
+        {
+          "source": "data/processed/train_val_labeled.parquet[split_temporal==temporal_train]",
+          "kind": "review_id",
+          "rows": 218796,
+          "overlap": 0,
+          "overlap_ids": []
+        },
+        {
+          "source": "data/processed/train_val_labeled.parquet[split_temporal==temporal_val]",
+          "kind": "review_id",
+          "rows": 61916,
+          "overlap": 0,
+          "overlap_ids": []
+        },
+        {
+          "source": "data/processed/train_val_clean.parquet",
+          "kind": "review_id",
+          "rows": 280712,
+          "overlap": 0,
+          "overlap_ids": []
+        },
+        {
+          "source": "data/processed/train_val_pool.parquet",
+          "kind": "review_id",
+          "rows": 280712,
+          "overlap": 0,
+          "overlap_ids": []
+        },
+        {
+          "source": "data/processed/muril_input.parquet",
+          "kind": "review_id",
+          "rows": 280712,
+          "overlap": 0,
+          "overlap_ids": []
+        },
+        {
+          "source": "data/processed/indic_sbert_review_ids.npy",
+          "kind": "review_id",
+          "rows": 280712,
+          "overlap": 0,
+          "overlap_ids": []
+        },
+        {
+          "source": "data/processed/muril_review_ids.npy",
+          "kind": "review_id",
+          "rows": 280712,
+          "overlap": 0,
+          "overlap_ids": []
+        },
+        {
+          "source": "data/processed/train_val_pool.parquet[content]",
+          "kind": "normalized_raw_text",
+          "rows": 280712,
+          "overlap": 0,
+          "overlap_ids": []
+        },
+        {
+          "source": "data/processed/colab_bakeoff_sample.parquet[clean_text]",
+          "kind": "exact_clean_text",
+          "rows": 19999,
+          "overlap": 0,
+          "overlap_ids": []
+        }
+      ]
+    },
+    "embedding_parity": {
+      "rows": 32,
+      "min_cosine": 0.9999995231628418,
+      "mean_cosine": 0.9999997615814209,
+      "max_abs_diff": 0.00018310546875,
+      "threshold": 0.9999,
+      "status": "PASS"
+    },
+    "read_only_lock": {
+      "status": "PASS",
+      "files": {
+        "data/processed/gold_test_final.parquet": "d88692820c4b5479ffc44286b0493663451095eb88c47360185ea7ae8ff4e0cc",
+        "artifacts/step5a_agreement_and_pii_audit.json": "9d697c9249a5282a8c67a5bd7db401b5dd8adc0908b32bd269ad6503e40ebe73",
+        "data/processed/gold_to_annotate.csv": "2115ca8c2fe34a03a23be62f06c6bf2eb1a033151ce3a548ae55ba26128f9d7e",
+        "data/processed/gold_annotator_2.csv": "bf326ce69ea00ddec27bb1a7981b3907ef5008af79bf764781990ee956576512",
+        "data/processed/gold_disagreements_to_adjudicate.csv": "b07b88b277d991d293faf7dc38ea0d55631c0a7bf1cf2eb33f1c824a681a25d8",
+        "data/processed/pii_positives_to_verify.csv": "b4e2de5e7a454aea9b93629abcb522b47393663e50f8aeea922cdbbcbb117438",
+        "data/processed/pii_audit_to_verify.csv": "db6024b020a1234ba1ef01019c8d470e2b999ef7550c08f414d46f2f737f686b"
+      }
+    }
+  },
+  "gold": {
+    "path": "data/processed/gold_test_final.parquet",
+    "rows": 300,
+    "class_distribution": {
+      "FIN_RISK": 9,
+      "TECH_RISK": 124,
+      "UI_SERVICE": 59,
+      "POSITIVE": 108
+    },
+    "sector_distribution": {
+      "Government": 221,
+      "Private": 79
+    },
+    "fin_risk_by_sector": {
+      "Government": 5,
+      "Private": 4
+    },
+    "text_features": "masked_text and clean_text rebuilt from raw_text with text_pipeline.mask_pii and normalize_text (configs/fintech_acronyms.json), identical to Step 02"
+  },
+  "protocol": {
+    "bootstrap": {
+      "resamples": 1000,
+      "seed": 42,
+      "scheme": "stratified by gold class; identical resample indices for every model",
+      "ci": "percentile 2.5/97.5"
+    },
+    "wilson_z": 1.959964,
+    "paired_bootstrap_p": "two-sided: 2*min(P(delta<=0), P(delta>=0)) with +1 smoothing; smallest attainable p is 2/(B+1) = 0.0020",
+    "mcnemar": "exact two-sided binomial test on discordant pairs (b, c)",
+    "multiple_comparisons": "Holm step-down adjusted p-values reported alongside raw p-values",
+    "sector_macro_f1": "macro over classes present in the sector's gold labels",
+    "silver_reference_split": "split_stratified"
+  },
+  "silver_label_audit": {
+    "metrics": {
+      "n": 300,
+      "macro_f1": 0.556234705960799,
+      "weighted_f1": 0.6849133593516105,
+      "accuracy": 0.6866666666666666,
+      "cohen_kappa": 0.549772491418536,
+      "per_class": {
+        "FIN_RISK": {
+          "precision": 1.0,
+          "recall": 0.1111111111111111,
+          "f1": 0.2,
+          "support": 9,
+          "tp": 1,
+          "fp": 0,
+          "fn": 8,
+          "predicted": 1,
+          "recall_ci95_wilson": [
+            0.01989088741690992,
+            0.4349997083707909
+          ],
+          "pr_auc": null
+        },
+        "TECH_RISK": {
+          "precision": 0.9322033898305084,
+          "recall": 0.4435483870967742,
+          "f1": 0.6010928961748634,
+          "support": 124,
+          "tp": 55,
+          "fp": 4,
+          "fn": 69,
+          "predicted": 59,
+          "recall_ci95_wilson": [
+            0.35910947867984433,
+            0.5313798811685961
+          ],
+          "pr_auc": null
+        },
+        "UI_SERVICE": {
+          "precision": 0.375,
+          "recall": 0.7627118644067796,
+          "f1": 0.5027932960893855,
+          "support": 59,
+          "tp": 45,
+          "fp": 75,
+          "fn": 14,
+          "predicted": 120,
+          "recall_ci95_wilson": [
+            0.6402510918921841,
+            0.85305381464344
+          ],
+          "pr_auc": null
+        },
+        "POSITIVE": {
+          "precision": 0.875,
+          "recall": 0.9722222222222222,
+          "f1": 0.9210526315789473,
+          "support": 108,
+          "tp": 105,
+          "fp": 15,
+          "fn": 3,
+          "predicted": 120,
+          "recall_ci95_wilson": [
+            0.9214966106817739,
+            0.9905086601745252
+          ],
+          "pr_auc": null
+        }
+      },
+      "confusion_matrix": {
+        "rows": "gold",
+        "cols": "predicted",
+        "labels": [
+          "FIN_RISK",
+          "TECH_RISK",
+          "UI_SERVICE",
+          "POSITIVE"
+        ],
+        "matrix": [
+          [
+            1,
+            1,
+            7,
+            0
+          ],
+          [
+            0,
+            55,
+            65,
+            4
+          ],
+          [
+            0,
+            3,
+            45,
+            11
+          ],
+          [
+            0,
+            0,
+            3,
+            105
+          ]
+        ]
+      }
+    },
+    "bootstrap": {
+      "macro_f1": {
+        "ci95": [
+          0.479118871057657,
+          0.6475055246087473
+        ],
+        "se": 0.04597220205367004
+      },
+      "weighted_f1": {
+        "ci95": [
+          0.6342712207832685,
+          0.7314055200012497
+        ],
+        "se": 0.024458009488486882
+      },
+      "accuracy": {
+        "ci95": [
+          0.6433333333333333,
+          0.73
+        ],
+        "se": 0.022333797972248215
+      },
+      "fin_risk_recall": {
+        "ci95": [
+          0.0,
+          0.3333333333333333
+        ],
+        "se": 0.10943000293715967
+      },
+      "fin_risk_f1": {
+        "ci95": [
+          0.0,
+          0.5
+        ],
+        "se": 0.16692897593902095
+      }
+    },
+    "by_rule_source": [
+      {
+        "rule_source": "fallback_high_rating",
+        "n": 120,
+        "silver_label": "POSITIVE",
+        "agree_with_gold": 105,
+        "precision": 0.875,
+        "precision_ci95_wilson": [
+          0.8039705972707158,
+          0.922765027559628
+        ]
+      },
+      {
+        "rule_source": "fallback_low_rating",
+        "n": 113,
+        "silver_label": "UI_SERVICE",
+        "agree_with_gold": 43,
+        "precision": 0.3805309734513274,
+        "precision_ci95_wilson": [
+          0.2963364331576186,
+          0.4725812073912692
+        ]
+      },
+      {
+        "rule_source": "tech_risk_any_score",
+        "n": 44,
+        "silver_label": "TECH_RISK",
+        "agree_with_gold": 40,
+        "precision": 0.9090909090909091,
+        "precision_ci95_wilson": [
+          0.7884076071311003,
+          0.9640778070224066
+        ]
+      },
+      {
+        "rule_source": "tech_risk_low_score",
+        "n": 14,
+        "silver_label": "TECH_RISK",
+        "agree_with_gold": 14,
+        "precision": 1.0,
+        "precision_ci95_wilson": [
+          0.7846891945970195,
+          0.9999999999999999
+        ]
+      },
+      {
+        "rule_source": "ui_service_rule",
+        "n": 7,
+        "silver_label": "UI_SERVICE",
+        "agree_with_gold": 2,
+        "precision": 0.2857142857142857,
+        "precision_ci95_wilson": [
+          0.08221892324928332,
+          0.6410655504689458
+        ]
+      },
+      {
+        "rule_source": "fin_risk_low_score",
+        "n": 1,
+        "silver_label": "FIN_RISK",
+        "agree_with_gold": 1,
+        "precision": 1.0,
+        "precision_ci95_wilson": [
+          0.2065493117918027,
+          1.0
+        ]
+      },
+      {
+        "rule_source": "tech_risk_gated",
+        "n": 1,
+        "silver_label": "TECH_RISK",
+        "agree_with_gold": 1,
+        "precision": 1.0,
+        "precision_ci95_wilson": [
+          0.2065493117918027,
+          1.0
+        ]
+      }
+    ],
+    "interpretation": "agreement of the Step 03 weak-label rules with human gold; 1 - accuracy bounds the silver label noise the models were trained and silver-evaluated on"
+  },
+  "embeddings": {
+    "model_name": "l3cube-pune/indic-sentence-bert-nli",
+    "revision": "aab1d6a0ace569c670f54173e1b0f0bb607f13c8",
+    "transformers_version": "5.27.0",
+    "pooling": "attention_masked_mean_l2_normalized",
+    "max_length": 128,
+    "dtype_cast": "float16 -> float32, matching the stored training embeddings",
+    "rows": 300
+  },
+  "model_inventory": {
+    "expected": [
+      "data/models/logreg_clean_balanced.joblib",
+      "data/models/linearsvm_word_char_balanced.joblib",
+      "data/models/indic_sbert_nonprivate_balanced.pt",
+      "data/models/indic_sbert_dp_eps8_balanced.pt",
+      "data/models/indic_sbert_dp_eps3_balanced.pt",
+      "data/models/indic_sbert_dp_eps1_balanced.pt"
+    ],
+    "unrecognized_files": [],
+    "silver_only_no_checkpoint": [
+      "logreg_clean_unweighted",
+      "logreg_masked_balanced",
+      "indic_sbert_dp_eps3_unweighted",
+      "indic_sbert_nonprivate_unweighted"
+    ],
+    "silver_only_note": "trained and scored on silver in Steps 4A/4C, but the training scripts save checkpoints only for the split_stratified runs of the listed models",
+    "temporal_split_runs_no_checkpoint": [
+      "indic_sbert_dp_eps1_balanced",
+      "indic_sbert_dp_eps3_balanced",
+      "indic_sbert_dp_eps8_balanced",
+      "indic_sbert_nonprivate_balanced"
+    ],
+    "evaluated": [
+      "weak_supervision_rules",
+      "logreg_clean_balanced",
+      "linearsvm_word_char_balanced",
+      "indic_sbert_nonprivate_balanced",
+      "indic_sbert_nonprivate_balanced_f2thr",
+      "indic_sbert_dp_eps8_balanced",
+      "indic_sbert_dp_eps8_balanced_f2thr",
+      "indic_sbert_dp_eps3_balanced",
+      "indic_sbert_dp_eps3_balanced_f2thr",
+      "indic_sbert_dp_eps1_balanced",
+      "indic_sbert_dp_eps1_balanced_f2thr"
+    ],
+    "missing": [],
+    "failed_to_load": []
+  },
+  "baseline": {
+    "model": "indic_sbert_nonprivate_balanced_f2thr",
+    "selection": "best_non_dp_gold_macro_f1"
+  },
+  "models": {
+    "weak_supervision_rules": {
+      "display_name": "Weak-supervision rules (silver)",
+      "family": "weak_supervision",
+      "private": false,
+      "target_epsilon": null,
+      "epsilon_spent": null,
+      "decision_rule": "ordered keyword rules + rating fallback (Step 03)",
+      "fin_threshold": null,
+      "checkpoint": "configs/weak_label_rules.json",
+      "gold": {
+        "n": 300,
+        "macro_f1": 0.556234705960799,
+        "weighted_f1": 0.6849133593516105,
+        "accuracy": 0.6866666666666666,
+        "cohen_kappa": 0.549772491418536,
+        "per_class": {
+          "FIN_RISK": {
+            "precision": 1.0,
+            "recall": 0.1111111111111111,
+            "f1": 0.2,
+            "support": 9,
+            "tp": 1,
+            "fp": 0,
+            "fn": 8,
+            "predicted": 1,
+            "recall_ci95_wilson": [
+              0.01989088741690992,
+              0.4349997083707909
+            ],
+            "pr_auc": null
+          },
+          "TECH_RISK": {
+            "precision": 0.9322033898305084,
+            "recall": 0.4435483870967742,
+            "f1": 0.6010928961748634,
+            "support": 124,
+            "tp": 55,
+            "fp": 4,
+            "fn": 69,
+            "predicted": 59,
+            "recall_ci95_wilson": [
+              0.35910947867984433,
+              0.5313798811685961
+            ],
+            "pr_auc": null
+          },
+          "UI_SERVICE": {
+            "precision": 0.375,
+            "recall": 0.7627118644067796,
+            "f1": 0.5027932960893855,
+            "support": 59,
+            "tp": 45,
+            "fp": 75,
+            "fn": 14,
+            "predicted": 120,
+            "recall_ci95_wilson": [
+              0.6402510918921841,
+              0.85305381464344
+            ],
+            "pr_auc": null
+          },
+          "POSITIVE": {
+            "precision": 0.875,
+            "recall": 0.9722222222222222,
+            "f1": 0.9210526315789473,
+            "support": 108,
+            "tp": 105,
+            "fp": 15,
+            "fn": 3,
+            "predicted": 120,
+            "recall_ci95_wilson": [
+              0.9214966106817739,
+              0.9905086601745252
+            ],
+            "pr_auc": null
+          }
+        },
+        "confusion_matrix": {
+          "rows": "gold",
+          "cols": "predicted",
+          "labels": [
+            "FIN_RISK",
+            "TECH_RISK",
+            "UI_SERVICE",
+            "POSITIVE"
+          ],
+          "matrix": [
+            [
+              1,
+              1,
+              7,
+              0
+            ],
+            [
+              0,
+              55,
+              65,
+              4
+            ],
+            [
+              0,
+              3,
+              45,
+              11
+            ],
+            [
+              0,
+              0,
+              3,
+              105
+            ]
+          ]
+        }
+      },
+      "bootstrap": {
+        "macro_f1": {
+          "ci95": [
+            0.479118871057657,
+            0.6475055246087473
+          ],
+          "se": 0.04597220205367004
+        },
+        "weighted_f1": {
+          "ci95": [
+            0.6342712207832685,
+            0.7314055200012497
+          ],
+          "se": 0.024458009488486882
+        },
+        "accuracy": {
+          "ci95": [
+            0.6433333333333333,
+            0.73
+          ],
+          "se": 0.022333797972248215
+        },
+        "fin_risk_recall": {
+          "ci95": [
+            0.0,
+            0.3333333333333333
+          ],
+          "se": 0.10943000293715967
+        },
+        "fin_risk_f1": {
+          "ci95": [
+            0.0,
+            0.5
+          ],
+          "se": 0.16692897593902095
+        }
+      },
+      "silver": null,
+      "silver_to_gold_delta_macro_f1": null,
+      "sector": {
+        "slices": {
+          "Government": {
+            "n": 221,
+            "fin_risk_support": 5,
+            "classes_present": [
+              "FIN_RISK",
+              "TECH_RISK",
+              "UI_SERVICE",
+              "POSITIVE"
+            ],
+            "macro_f1": 0.5754709205979832,
+            "weighted_f1": 0.6601019351940219,
+            "accuracy": 0.665158371040724,
+            "fin_risk_recall": 0.2,
+            "fin_risk_tp": 1,
+            "fin_risk_recall_ci95_wilson": [
+              0.03622410822563066,
+              0.6244653729700049
+            ]
+          },
+          "Private": {
+            "n": 79,
+            "fin_risk_support": 4,
+            "classes_present": [
+              "FIN_RISK",
+              "TECH_RISK",
+              "UI_SERVICE",
+              "POSITIVE"
+            ],
+            "macro_f1": 0.5365281777046483,
+            "weighted_f1": 0.749796145775297,
+            "accuracy": 0.7468354430379747,
+            "fin_risk_recall": 0.0,
+            "fin_risk_tp": 0,
+            "fin_risk_recall_ci95_wilson": [
+              0.0,
+              0.4898908403969213
+            ]
+          }
+        },
+        "gap": {
+          "government_minus_private": 0.03894274289333488,
+          "absolute": 0.03894274289333488,
+          "government_minus_private_ci95_bootstrap": [
+            -0.10752976479325731,
+            0.1875445227812727
+          ]
+        }
+      }
+    },
+    "logreg_clean_balanced": {
+      "display_name": "TF-IDF word + LogReg",
+      "family": "tfidf_linear",
+      "private": false,
+      "target_epsilon": null,
+      "epsilon_spent": null,
+      "decision_rule": "argmax",
+      "fin_threshold": null,
+      "checkpoint": "data/models/logreg_clean_balanced.joblib",
+      "gold": {
+        "n": 300,
+        "macro_f1": 0.5544846308409217,
+        "weighted_f1": 0.6850697846750174,
+        "accuracy": 0.6833333333333333,
+        "cohen_kappa": 0.5452224420757006,
+        "per_class": {
+          "FIN_RISK": {
+            "precision": 1.0,
+            "recall": 0.1111111111111111,
+            "f1": 0.2,
+            "support": 9,
+            "tp": 1,
+            "fp": 0,
+            "fn": 8,
+            "predicted": 1,
+            "recall_ci95_wilson": [
+              0.01989088741690992,
+              0.4349997083707909
+            ],
+            "pr_auc": 0.4623755443522885
+          },
+          "TECH_RISK": {
+            "precision": 0.9333333333333333,
+            "recall": 0.45161290322580644,
+            "f1": 0.6086956521739131,
+            "support": 124,
+            "tp": 56,
+            "fp": 4,
+            "fn": 68,
+            "predicted": 60,
+            "recall_ci95_wilson": [
+              0.3667887437794408,
+              0.5393449932335082
+            ],
+            "pr_auc": 0.85534902345901
+          },
+          "UI_SERVICE": {
+            "precision": 0.36363636363636365,
+            "recall": 0.7457627118644068,
+            "f1": 0.4888888888888889,
+            "support": 59,
+            "tp": 44,
+            "fp": 77,
+            "fn": 15,
+            "predicted": 121,
+            "recall_ci95_wilson": [
+              0.6220385586678294,
+              0.8394402248654964
+            ],
+            "pr_auc": 0.5878314394068481
+          },
+          "POSITIVE": {
+            "precision": 0.8813559322033898,
+            "recall": 0.9629629629629629,
+            "f1": 0.9203539823008849,
+            "support": 108,
+            "tp": 104,
+            "fp": 14,
+            "fn": 4,
+            "predicted": 118,
+            "recall_ci95_wilson": [
+              0.9086183558042252,
+              0.9855044587607736
+            ],
+            "pr_auc": 0.9864536230937594
+          }
+        },
+        "confusion_matrix": {
+          "rows": "gold",
+          "cols": "predicted",
+          "labels": [
+            "FIN_RISK",
+            "TECH_RISK",
+            "UI_SERVICE",
+            "POSITIVE"
+          ],
+          "matrix": [
+            [
+              1,
+              1,
+              7,
+              0
+            ],
+            [
+              0,
+              56,
+              66,
+              2
+            ],
+            [
+              0,
+              3,
+              44,
+              12
+            ],
+            [
+              0,
+              0,
+              4,
+              104
+            ]
+          ]
+        }
+      },
+      "bootstrap": {
+        "macro_f1": {
+          "ci95": [
+            0.4784073319967677,
+            0.6469701882693416
+          ],
+          "se": 0.0457602197127761
+        },
+        "weighted_f1": {
+          "ci95": [
+            0.6344822537149819,
+            0.7302109305833364
+          ],
+          "se": 0.024170443257360712
+        },
+        "accuracy": {
+          "ci95": [
+            0.64,
+            0.7266666666666667
+          ],
+          "se": 0.02270154508041087
+        },
+        "fin_risk_recall": {
+          "ci95": [
+            0.0,
+            0.3333333333333333
+          ],
+          "se": 0.10943000293715967
+        },
+        "fin_risk_f1": {
+          "ci95": [
+            0.0,
+            0.5
+          ],
+          "se": 0.16692897593902095
+        }
+      },
+      "silver": {
+        "macro_f1": 0.897466337533059,
+        "fin_risk_recall": 0.8992628992628993,
+        "source": "artifacts/step4a_baselines_report.json split_stratified val (argmax)"
+      },
+      "silver_to_gold_delta_macro_f1": -0.34298170669213734,
+      "sector": {
+        "slices": {
+          "Government": {
+            "n": 221,
+            "fin_risk_support": 5,
+            "classes_present": [
+              "FIN_RISK",
+              "TECH_RISK",
+              "UI_SERVICE",
+              "POSITIVE"
+            ],
+            "macro_f1": 0.5782280680181985,
+            "weighted_f1": 0.6654061749859483,
+            "accuracy": 0.669683257918552,
+            "fin_risk_recall": 0.2,
+            "fin_risk_tp": 1,
+            "fin_risk_recall_ci95_wilson": [
+              0.03622410822563066,
+              0.6244653729700049
+            ]
+          },
+          "Private": {
+            "n": 79,
+            "fin_risk_support": 4,
+            "classes_present": [
+              "FIN_RISK",
+              "TECH_RISK",
+              "UI_SERVICE",
+              "POSITIVE"
+            ],
+            "macro_f1": 0.5227708647063486,
+            "weighted_f1": 0.7386144673200615,
+            "accuracy": 0.7215189873417721,
+            "fin_risk_recall": 0.0,
+            "fin_risk_tp": 0,
+            "fin_risk_recall_ci95_wilson": [
+              0.0,
+              0.4898908403969213
+            ]
+          }
+        },
+        "gap": {
+          "government_minus_private": 0.05545720331184989,
+          "absolute": 0.05545720331184989,
+          "government_minus_private_ci95_bootstrap": [
+            -0.09023610099020898,
+            0.1985078775271061
+          ]
+        }
+      }
+    },
+    "linearsvm_word_char_balanced": {
+      "display_name": "TF-IDF word+char + LinearSVM",
+      "family": "tfidf_linear",
+      "private": false,
+      "target_epsilon": null,
+      "epsilon_spent": null,
+      "decision_rule": "argmax",
+      "fin_threshold": null,
+      "checkpoint": "data/models/linearsvm_word_char_balanced.joblib",
+      "gold": {
+        "n": 300,
+        "macro_f1": 0.5661849020544674,
+        "weighted_f1": 0.6956161809205288,
+        "accuracy": 0.6966666666666667,
+        "cohen_kappa": 0.5650511423382085,
+        "per_class": {
+          "FIN_RISK": {
+            "precision": 1.0,
+            "recall": 0.1111111111111111,
+            "f1": 0.2,
+            "support": 9,
+            "tp": 1,
+            "fp": 0,
+            "fn": 8,
+            "predicted": 1,
+            "recall_ci95_wilson": [
+              0.01989088741690992,
+              0.4349997083707909
+            ],
+            "pr_auc": 0.43500657817471156
+          },
+          "TECH_RISK": {
+            "precision": 0.9333333333333333,
+            "recall": 0.45161290322580644,
+            "f1": 0.6086956521739131,
+            "support": 124,
+            "tp": 56,
+            "fp": 4,
+            "fn": 68,
+            "predicted": 60,
+            "recall_ci95_wilson": [
+              0.3667887437794408,
+              0.5393449932335082
+            ],
+            "pr_auc": 0.8569445219849885
+          },
+          "UI_SERVICE": {
+            "precision": 0.3902439024390244,
+            "recall": 0.8135593220338984,
+            "f1": 0.5274725274725275,
+            "support": 59,
+            "tp": 48,
+            "fp": 75,
+            "fn": 11,
+            "predicted": 123,
+            "recall_ci95_wilson": [
+              0.6962104944916607,
+              0.8925727810508586
+            ],
+            "pr_auc": 0.49722671637854937
+          },
+          "POSITIVE": {
+            "precision": 0.896551724137931,
+            "recall": 0.9629629629629629,
+            "f1": 0.9285714285714286,
+            "support": 108,
+            "tp": 104,
+            "fp": 12,
+            "fn": 4,
+            "predicted": 116,
+            "recall_ci95_wilson": [
+              0.9086183558042252,
+              0.9855044587607736
+            ],
+            "pr_auc": 0.9731630382217449
+          }
+        },
+        "confusion_matrix": {
+          "rows": "gold",
+          "cols": "predicted",
+          "labels": [
+            "FIN_RISK",
+            "TECH_RISK",
+            "UI_SERVICE",
+            "POSITIVE"
+          ],
+          "matrix": [
+            [
+              1,
+              1,
+              7,
+              0
+            ],
+            [
+              0,
+              56,
+              64,
+              4
+            ],
+            [
+              0,
+              3,
+              48,
+              8
+            ],
+            [
+              0,
+              0,
+              4,
+              104
+            ]
+          ]
+        }
+      },
+      "bootstrap": {
+        "macro_f1": {
+          "ci95": [
+            0.4903137331910896,
+            0.6595399462942442
+          ],
+          "se": 0.04596453806339441
+        },
+        "weighted_f1": {
+          "ci95": [
+            0.6493106146482321,
+            0.7409470433039356
+          ],
+          "se": 0.02428179001463101
+        },
+        "accuracy": {
+          "ci95": [
+            0.6533333333333333,
+            0.74
+          ],
+          "se": 0.022368225075955494
+        },
+        "fin_risk_recall": {
+          "ci95": [
+            0.0,
+            0.3333333333333333
+          ],
+          "se": 0.10943000293715967
+        },
+        "fin_risk_f1": {
+          "ci95": [
+            0.0,
+            0.5
+          ],
+          "se": 0.16692897593902095
+        }
+      },
+      "silver": {
+        "macro_f1": 0.9063087500904112,
+        "fin_risk_recall": 0.7985257985257985,
+        "source": "artifacts/step4a_baselines_report.json split_stratified val (argmax)"
+      },
+      "silver_to_gold_delta_macro_f1": -0.34012384803594387,
+      "sector": {
+        "slices": {
+          "Government": {
+            "n": 221,
+            "fin_risk_support": 5,
+            "classes_present": [
+              "FIN_RISK",
+              "TECH_RISK",
+              "UI_SERVICE",
+              "POSITIVE"
+            ],
+            "macro_f1": 0.5969688095468946,
+            "weighted_f1": 0.684344431952488,
+            "accuracy": 0.6923076923076923,
+            "fin_risk_recall": 0.2,
+            "fin_risk_tp": 1,
+            "fin_risk_recall_ci95_wilson": [
+              0.03622410822563066,
+              0.6244653729700049
+            ]
+          },
+          "Private": {
+            "n": 79,
+            "fin_risk_support": 4,
+            "classes_present": [
+              "FIN_RISK",
+              "TECH_RISK",
+              "UI_SERVICE",
+              "POSITIVE"
+            ],
+            "macro_f1": 0.5080447330447331,
+            "weighted_f1": 0.7274316400898679,
+            "accuracy": 0.7088607594936709,
+            "fin_risk_recall": 0.0,
+            "fin_risk_tp": 0,
+            "fin_risk_recall_ci95_wilson": [
+              0.0,
+              0.4898908403969213
+            ]
+          }
+        },
+        "gap": {
+          "government_minus_private": 0.0889240765021615,
+          "absolute": 0.0889240765021615,
+          "government_minus_private_ci95_bootstrap": [
+            -0.05639709218465856,
+            0.23406427897135013
+          ]
+        }
+      }
+    },
+    "indic_sbert_nonprivate_balanced": {
+      "display_name": "Indic-SBERT head (non-private)",
+      "family": "indic_sbert_head",
+      "private": false,
+      "target_epsilon": null,
+      "epsilon_spent": null,
+      "decision_rule": "argmax",
+      "fin_threshold": null,
+      "checkpoint": "data/models/indic_sbert_nonprivate_balanced.pt",
+      "gold": {
+        "n": 300,
+        "macro_f1": 0.6889173142781548,
+        "weighted_f1": 0.7534574399975067,
+        "accuracy": 0.7466666666666667,
+        "cohen_kappa": 0.629286376274328,
+        "per_class": {
+          "FIN_RISK": {
+            "precision": 0.8,
+            "recall": 0.4444444444444444,
+            "f1": 0.5714285714285714,
+            "support": 9,
+            "tp": 4,
+            "fp": 1,
+            "fn": 5,
+            "predicted": 5,
+            "recall_ci95_wilson": [
+              0.18877851977054566,
+              0.7333487081991259
+            ],
+            "pr_auc": 0.5112324415343561
+          },
+          "TECH_RISK": {
+            "precision": 0.9135802469135802,
+            "recall": 0.5967741935483871,
+            "f1": 0.7219512195121951,
+            "support": 124,
+            "tp": 74,
+            "fp": 7,
+            "fn": 50,
+            "predicted": 81,
+            "recall_ci95_wilson": [
+              0.5087827900014016,
+              0.6789497359727005
+            ],
+            "pr_auc": 0.8920640772929085
+          },
+          "UI_SERVICE": {
+            "precision": 0.4375,
+            "recall": 0.711864406779661,
+            "f1": 0.5419354838709678,
+            "support": 59,
+            "tp": 42,
+            "fp": 54,
+            "fn": 17,
+            "predicted": 96,
+            "recall_ci95_wilson": [
+              0.5861915332329743,
+              0.811635004295755
+            ],
+            "pr_auc": 0.5979993757519368
+          },
+          "POSITIVE": {
+            "precision": 0.8813559322033898,
+            "recall": 0.9629629629629629,
+            "f1": 0.9203539823008849,
+            "support": 108,
+            "tp": 104,
+            "fp": 14,
+            "fn": 4,
+            "predicted": 118,
+            "recall_ci95_wilson": [
+              0.9086183558042252,
+              0.9855044587607736
+            ],
+            "pr_auc": 0.9799517139322423
+          }
+        },
+        "confusion_matrix": {
+          "rows": "gold",
+          "cols": "predicted",
+          "labels": [
+            "FIN_RISK",
+            "TECH_RISK",
+            "UI_SERVICE",
+            "POSITIVE"
+          ],
+          "matrix": [
+            [
+              4,
+              1,
+              4,
+              0
+            ],
+            [
+              1,
+              74,
+              47,
+              2
+            ],
+            [
+              0,
+              5,
+              42,
+              12
+            ],
+            [
+              0,
+              1,
+              3,
+              104
+            ]
+          ]
+        }
+      },
+      "bootstrap": {
+        "macro_f1": {
+          "ci95": [
+            0.590889534040349,
+            0.76443490183609
+          ],
+          "se": 0.04578751005306602
+        },
+        "weighted_f1": {
+          "ci95": [
+            0.7084814823362928,
+            0.7942299242115162
+          ],
+          "se": 0.02221660934056218
+        },
+        "accuracy": {
+          "ci95": [
+            0.7033333333333334,
+            0.7866666666666666
+          ],
+          "se": 0.02238208663745834
+        },
+        "fin_risk_recall": {
+          "ci95": [
+            0.1111111111111111,
+            0.7777777777777778
+          ],
+          "se": 0.16949591342311554
+        },
+        "fin_risk_f1": {
+          "ci95": [
+            0.18181818181818182,
+            0.8235294117647058
+          ],
+          "se": 0.16742332978211816
+        }
+      },
+      "silver": {
+        "macro_f1": 0.6957573113070201,
+        "fin_risk_recall": 0.7911547911547911,
+        "source": "artifacts/step4c_dp_sgd_report.json split_stratified val (argmax)"
+      },
+      "silver_to_gold_delta_macro_f1": -0.006839997028865286,
+      "sector": {
+        "slices": {
+          "Government": {
+            "n": 221,
+            "fin_risk_support": 5,
+            "classes_present": [
+              "FIN_RISK",
+              "TECH_RISK",
+              "UI_SERVICE",
+              "POSITIVE"
+            ],
+            "macro_f1": 0.6631793902746284,
+            "weighted_f1": 0.7324312061006739,
+            "accuracy": 0.7285067873303167,
+            "fin_risk_recall": 0.4,
+            "fin_risk_tp": 2,
+            "fin_risk_recall_ci95_wilson": [
+              0.11762077314099711,
+              0.7692757205908813
+            ]
+          },
+          "Private": {
+            "n": 79,
+            "fin_risk_support": 4,
+            "classes_present": [
+              "FIN_RISK",
+              "TECH_RISK",
+              "UI_SERVICE",
+              "POSITIVE"
+            ],
+            "macro_f1": 0.7318426724137931,
+            "weighted_f1": 0.8134148115815509,
+            "accuracy": 0.7974683544303798,
+            "fin_risk_recall": 0.5,
+            "fin_risk_tp": 2,
+            "fin_risk_recall_ci95_wilson": [
+              0.15003898774401986,
+              0.8499610122559802
+            ]
+          }
+        },
+        "gap": {
+          "government_minus_private": -0.06866328213916473,
+          "absolute": 0.06866328213916473,
+          "government_minus_private_ci95_bootstrap": [
+            -0.2616425548876087,
+            0.14435531668452814
+          ]
+        }
+      }
+    },
+    "indic_sbert_nonprivate_balanced_f2thr": {
+      "display_name": "Indic-SBERT head (non-private) + F2 threshold",
+      "family": "indic_sbert_head",
+      "private": false,
+      "target_epsilon": null,
+      "epsilon_spent": null,
+      "decision_rule": "p(FIN_RISK) >= t else argmax of rest (Step 4D, F2)",
+      "fin_threshold": 0.7652747631072998,
+      "checkpoint": "data/models/indic_sbert_nonprivate_balanced.pt",
+      "gold": {
+        "n": 300,
+        "macro_f1": 0.6990378389148085,
+        "weighted_f1": 0.7540929120523336,
+        "accuracy": 0.7466666666666667,
+        "cohen_kappa": 0.6289847525751388,
+        "per_class": {
+          "FIN_RISK": {
+            "precision": 1.0,
+            "recall": 0.4444444444444444,
+            "f1": 0.6153846153846154,
+            "support": 9,
+            "tp": 4,
+            "fp": 0,
+            "fn": 5,
+            "predicted": 4,
+            "recall_ci95_wilson": [
+              0.18877851977054566,
+              0.7333487081991259
+            ],
+            "pr_auc": 0.5112324415343561
+          },
+          "TECH_RISK": {
+            "precision": 0.9135802469135802,
+            "recall": 0.5967741935483871,
+            "f1": 0.7219512195121951,
+            "support": 124,
+            "tp": 74,
+            "fp": 7,
+            "fn": 50,
+            "predicted": 81,
+            "recall_ci95_wilson": [
+              0.5087827900014016,
+              0.6789497359727005
+            ],
+            "pr_auc": 0.8920640772929085
+          },
+          "UI_SERVICE": {
+            "precision": 0.4329896907216495,
+            "recall": 0.711864406779661,
+            "f1": 0.5384615384615384,
+            "support": 59,
+            "tp": 42,
+            "fp": 55,
+            "fn": 17,
+            "predicted": 97,
+            "recall_ci95_wilson": [
+              0.5861915332329743,
+              0.811635004295755
+            ],
+            "pr_auc": 0.5979993757519368
+          },
+          "POSITIVE": {
+            "precision": 0.8813559322033898,
+            "recall": 0.9629629629629629,
+            "f1": 0.9203539823008849,
+            "support": 108,
+            "tp": 104,
+            "fp": 14,
+            "fn": 4,
+            "predicted": 118,
+            "recall_ci95_wilson": [
+              0.9086183558042252,
+              0.9855044587607736
+            ],
+            "pr_auc": 0.9799517139322423
+          }
+        },
+        "confusion_matrix": {
+          "rows": "gold",
+          "cols": "predicted",
+          "labels": [
+            "FIN_RISK",
+            "TECH_RISK",
+            "UI_SERVICE",
+            "POSITIVE"
+          ],
+          "matrix": [
+            [
+              4,
+              1,
+              4,
+              0
+            ],
+            [
+              0,
+              74,
+              48,
+              2
+            ],
+            [
+              0,
+              5,
+              42,
+              12
+            ],
+            [
+              0,
+              1,
+              3,
+              104
+            ]
+          ]
+        }
+      },
+      "bootstrap": {
+        "macro_f1": {
+          "ci95": [
+            0.5954869235735306,
+            0.7699028225037358
+          ],
+          "se": 0.04633862263249018
+        },
+        "weighted_f1": {
+          "ci95": [
+            0.7088319195803765,
+            0.794549679843479
+          ],
+          "se": 0.02216125728383433
+        },
+        "accuracy": {
+          "ci95": [
+            0.7033333333333334,
+            0.7866666666666666
+          ],
+          "se": 0.02238208663745834
+        },
+        "fin_risk_recall": {
+          "ci95": [
+            0.1111111111111111,
+            0.7777777777777778
+          ],
+          "se": 0.16949591342311554
+        },
+        "fin_risk_f1": {
+          "ci95": [
+            0.2,
+            0.875
+          ],
+          "se": 0.17068617202635655
+        }
+      },
+      "silver": {
+        "macro_f1": 0.7408389906403345,
+        "fin_risk_recall": 0.625615763546798,
+        "source": "artifacts/step4d_posthoc_calibration_report.json holdout half, F2 threshold selected on calibration half"
+      },
+      "silver_to_gold_delta_macro_f1": -0.04180115172552601,
+      "sector": {
+        "slices": {
+          "Government": {
+            "n": 221,
+            "fin_risk_support": 5,
+            "classes_present": [
+              "FIN_RISK",
+              "TECH_RISK",
+              "UI_SERVICE",
+              "POSITIVE"
+            ],
+            "macro_f1": 0.6799571680524061,
+            "weighted_f1": 0.7330704361516686,
+            "accuracy": 0.7285067873303167,
+            "fin_risk_recall": 0.4,
+            "fin_risk_tp": 2,
+            "fin_risk_recall_ci95_wilson": [
+              0.11762077314099711,
+              0.7692757205908813
+            ]
+          },
+          "Private": {
+            "n": 79,
+            "fin_risk_support": 4,
+            "classes_present": [
+              "FIN_RISK",
+              "TECH_RISK",
+              "UI_SERVICE",
+              "POSITIVE"
+            ],
+            "macro_f1": 0.7318426724137931,
+            "weighted_f1": 0.8134148115815509,
+            "accuracy": 0.7974683544303798,
+            "fin_risk_recall": 0.5,
+            "fin_risk_tp": 2,
+            "fin_risk_recall_ci95_wilson": [
+              0.15003898774401986,
+              0.8499610122559802
+            ]
+          }
+        },
+        "gap": {
+          "government_minus_private": -0.05188550436138695,
+          "absolute": 0.05188550436138695,
+          "government_minus_private_ci95_bootstrap": [
+            -0.25800862333516994,
+            0.15581179595927072
+          ]
+        }
+      }
+    },
+    "indic_sbert_dp_eps8_balanced": {
+      "display_name": "Indic-SBERT head (DP)",
+      "family": "indic_sbert_head",
+      "private": true,
+      "target_epsilon": 8.0,
+      "epsilon_spent": 8.008573570148945,
+      "decision_rule": "argmax",
+      "fin_threshold": null,
+      "checkpoint": "data/models/indic_sbert_dp_eps8_balanced.pt",
+      "gold": {
+        "n": 300,
+        "macro_f1": 0.5279168205805761,
+        "weighted_f1": 0.6511541469899549,
+        "accuracy": 0.6566666666666666,
+        "cohen_kappa": 0.5107353220596618,
+        "per_class": {
+          "FIN_RISK": {
+            "precision": 0.5,
+            "recall": 0.1111111111111111,
+            "f1": 0.18181818181818182,
+            "support": 9,
+            "tp": 1,
+            "fp": 1,
+            "fn": 8,
+            "predicted": 2,
+            "recall_ci95_wilson": [
+              0.01989088741690992,
+              0.4349997083707909
+            ],
+            "pr_auc": 0.3063199151887515
+          },
+          "TECH_RISK": {
+            "precision": 0.9215686274509803,
+            "recall": 0.3790322580645161,
+            "f1": 0.5371428571428571,
+            "support": 124,
+            "tp": 47,
+            "fp": 4,
+            "fn": 77,
+            "predicted": 51,
+            "recall_ci95_wilson": [
+              0.2984908129346193,
+              0.4668435295977531
+            ],
+            "pr_auc": 0.861955895931896
+          },
+          "UI_SERVICE": {
+            "precision": 0.3492063492063492,
+            "recall": 0.7457627118644068,
+            "f1": 0.4756756756756757,
+            "support": 59,
+            "tp": 44,
+            "fp": 82,
+            "fn": 15,
+            "predicted": 126,
+            "recall_ci95_wilson": [
+              0.6220385586678294,
+              0.8394402248654964
+            ],
+            "pr_auc": 0.43367547873577056
+          },
+          "POSITIVE": {
+            "precision": 0.8677685950413223,
+            "recall": 0.9722222222222222,
+            "f1": 0.9170305676855895,
+            "support": 108,
+            "tp": 105,
+            "fp": 16,
+            "fn": 3,
+            "predicted": 121,
+            "recall_ci95_wilson": [
+              0.9214966106817739,
+              0.9905086601745252
+            ],
+            "pr_auc": 0.9802469192231529
+          }
+        },
+        "confusion_matrix": {
+          "rows": "gold",
+          "cols": "predicted",
+          "labels": [
+            "FIN_RISK",
+            "TECH_RISK",
+            "UI_SERVICE",
+            "POSITIVE"
+          ],
+          "matrix": [
+            [
+              1,
+              1,
+              7,
+              0
+            ],
+            [
+              1,
+              47,
+              72,
+              4
+            ],
+            [
+              0,
+              3,
+              44,
+              12
+            ],
+            [
+              0,
+              0,
+              3,
+              105
+            ]
+          ]
+        }
+      },
+      "bootstrap": {
+        "macro_f1": {
+          "ci95": [
+            0.45534739774729965,
+            0.6146254724094299
+          ],
+          "se": 0.04327692012048757
+        },
+        "weighted_f1": {
+          "ci95": [
+            0.60137165502894,
+            0.6968651885282436
+          ],
+          "se": 0.024385301169427803
+        },
+        "accuracy": {
+          "ci95": [
+            0.6166666666666667,
+            0.7
+          ],
+          "se": 0.021483308489494018
+        },
+        "fin_risk_recall": {
+          "ci95": [
+            0.0,
+            0.3333333333333333
+          ],
+          "se": 0.10943000293715967
+        },
+        "fin_risk_f1": {
+          "ci95": [
+            0.0,
+            0.5
+          ],
+          "se": 0.15663282710027715
+        }
+      },
+      "silver": {
+        "macro_f1": 0.7141682666333421,
+        "fin_risk_recall": 0.2751842751842752,
+        "source": "artifacts/step4c_dp_sgd_report.json split_stratified val (argmax)"
+      },
+      "silver_to_gold_delta_macro_f1": -0.186251446052766,
+      "sector": {
+        "slices": {
+          "Government": {
+            "n": 221,
+            "fin_risk_support": 5,
+            "classes_present": [
+              "FIN_RISK",
+              "TECH_RISK",
+              "UI_SERVICE",
+              "POSITIVE"
+            ],
+            "macro_f1": 0.5479909249683885,
+            "weighted_f1": 0.636685138226559,
+            "accuracy": 0.6470588235294118,
+            "fin_risk_recall": 0.2,
+            "fin_risk_tp": 1,
+            "fin_risk_recall_ci95_wilson": [
+              0.03622410822563066,
+              0.6244653729700049
+            ]
+          },
+          "Private": {
+            "n": 79,
+            "fin_risk_support": 4,
+            "classes_present": [
+              "FIN_RISK",
+              "TECH_RISK",
+              "UI_SERVICE",
+              "POSITIVE"
+            ],
+            "macro_f1": 0.49181042609351433,
+            "weighted_f1": 0.6923076923076923,
+            "accuracy": 0.6835443037974683,
+            "fin_risk_recall": 0.0,
+            "fin_risk_tp": 0,
+            "fin_risk_recall_ci95_wilson": [
+              0.0,
+              0.4898908403969213
+            ]
+          }
+        },
+        "gap": {
+          "government_minus_private": 0.056180498874874196,
+          "absolute": 0.056180498874874196,
+          "government_minus_private_ci95_bootstrap": [
+            -0.0824008344743738,
+            0.2036625494018273
+          ]
+        }
+      }
+    },
+    "indic_sbert_dp_eps8_balanced_f2thr": {
+      "display_name": "Indic-SBERT head (DP) + F2 threshold",
+      "family": "indic_sbert_head",
+      "private": true,
+      "target_epsilon": 8.0,
+      "epsilon_spent": 8.008573570148945,
+      "decision_rule": "p(FIN_RISK) >= t else argmax of rest (Step 4D, F2)",
+      "fin_threshold": 0.024485914036631584,
+      "checkpoint": "data/models/indic_sbert_dp_eps8_balanced.pt",
+      "gold": {
+        "n": 300,
+        "macro_f1": 0.5664419069317493,
+        "weighted_f1": 0.6562080230003526,
+        "accuracy": 0.66,
+        "cohen_kappa": 0.5158687466379774,
+        "per_class": {
+          "FIN_RISK": {
+            "precision": 0.6666666666666666,
+            "recall": 0.2222222222222222,
+            "f1": 0.3333333333333333,
+            "support": 9,
+            "tp": 2,
+            "fp": 1,
+            "fn": 7,
+            "predicted": 3,
+            "recall_ci95_wilson": [
+              0.06322510654056959,
+              0.5474110333077882
+            ],
+            "pr_auc": 0.3063199151887515
+          },
+          "TECH_RISK": {
+            "precision": 0.9215686274509803,
+            "recall": 0.3790322580645161,
+            "f1": 0.5371428571428571,
+            "support": 124,
+            "tp": 47,
+            "fp": 4,
+            "fn": 77,
+            "predicted": 51,
+            "recall_ci95_wilson": [
+              0.2984908129346193,
+              0.4668435295977531
+            ],
+            "pr_auc": 0.861955895931896
+          },
+          "UI_SERVICE": {
+            "precision": 0.352,
+            "recall": 0.7457627118644068,
+            "f1": 0.4782608695652174,
+            "support": 59,
+            "tp": 44,
+            "fp": 81,
+            "fn": 15,
+            "predicted": 125,
+            "recall_ci95_wilson": [
+              0.6220385586678294,
+              0.8394402248654964
+            ],
+            "pr_auc": 0.43367547873577056
+          },
+          "POSITIVE": {
+            "precision": 0.8677685950413223,
+            "recall": 0.9722222222222222,
+            "f1": 0.9170305676855895,
+            "support": 108,
+            "tp": 105,
+            "fp": 16,
+            "fn": 3,
+            "predicted": 121,
+            "recall_ci95_wilson": [
+              0.9214966106817739,
+              0.9905086601745252
+            ],
+            "pr_auc": 0.9802469192231529
+          }
+        },
+        "confusion_matrix": {
+          "rows": "gold",
+          "cols": "predicted",
+          "labels": [
+            "FIN_RISK",
+            "TECH_RISK",
+            "UI_SERVICE",
+            "POSITIVE"
+          ],
+          "matrix": [
+            [
+              2,
+              1,
+              6,
+              0
+            ],
+            [
+              1,
+              47,
+              72,
+              4
+            ],
+            [
+              0,
+              3,
+              44,
+              12
+            ],
+            [
+              0,
+              0,
+              3,
+              105
+            ]
+          ]
+        }
+      },
+      "bootstrap": {
+        "macro_f1": {
+          "ci95": [
+            0.4721550507688181,
+            0.6562702657024609
+          ],
+          "se": 0.04821824863681969
+        },
+        "weighted_f1": {
+          "ci95": [
+            0.6072383681176187,
+            0.70194793952961
+          ],
+          "se": 0.024355690513169603
+        },
+        "accuracy": {
+          "ci95": [
+            0.6166666666666667,
+            0.7000833333333332
+          ],
+          "se": 0.02149229129832179
+        },
+        "fin_risk_recall": {
+          "ci95": [
+            0.0,
+            0.5555555555555556
+          ],
+          "se": 0.14405953009064806
+        },
+        "fin_risk_f1": {
+          "ci95": [
+            0.0,
+            0.6666666666666666
+          ],
+          "se": 0.1798112014326674
+        }
+      },
+      "silver": {
+        "macro_f1": 0.7176706189779171,
+        "fin_risk_recall": 0.5172413793103449,
+        "source": "artifacts/step4d_posthoc_calibration_report.json holdout half, F2 threshold selected on calibration half"
+      },
+      "silver_to_gold_delta_macro_f1": -0.15122871204616772,
+      "sector": {
+        "slices": {
+          "Government": {
+            "n": 221,
+            "fin_risk_support": 5,
+            "classes_present": [
+              "FIN_RISK",
+              "TECH_RISK",
+              "UI_SERVICE",
+              "POSITIVE"
+            ],
+            "macro_f1": 0.5479909249683885,
+            "weighted_f1": 0.636685138226559,
+            "accuracy": 0.6470588235294118,
+            "fin_risk_recall": 0.2,
+            "fin_risk_tp": 1,
+            "fin_risk_recall_ci95_wilson": [
+              0.03622410822563066,
+              0.6244653729700049
+            ]
+          },
+          "Private": {
+            "n": 79,
+            "fin_risk_support": 4,
+            "classes_present": [
+              "FIN_RISK",
+              "TECH_RISK",
+              "UI_SERVICE",
+              "POSITIVE"
+            ],
+            "macro_f1": 0.5945094814241486,
+            "weighted_f1": 0.7137908061292472,
+            "accuracy": 0.6962025316455697,
+            "fin_risk_recall": 0.25,
+            "fin_risk_tp": 1,
+            "fin_risk_recall_ci95_wilson": [
+              0.04558726029536886,
+              0.6993581599030918
+            ]
+          }
+        },
+        "gap": {
+          "government_minus_private": -0.046518556455760085,
+          "absolute": 0.046518556455760085,
+          "government_minus_private_ci95_bootstrap": [
+            -0.23676491962322674,
+            0.1585216706949609
+          ]
+        }
+      }
+    },
+    "indic_sbert_dp_eps3_balanced": {
+      "display_name": "Indic-SBERT head (DP)",
+      "family": "indic_sbert_head",
+      "private": true,
+      "target_epsilon": 3.0,
+      "epsilon_spent": 3.006769195780749,
+      "decision_rule": "argmax",
+      "fin_threshold": null,
+      "checkpoint": "data/models/indic_sbert_dp_eps3_balanced.pt",
+      "gold": {
+        "n": 300,
+        "macro_f1": 0.4766851760473874,
+        "weighted_f1": 0.6373702794670836,
+        "accuracy": 0.6466666666666666,
+        "cohen_kappa": 0.49763033175355453,
+        "per_class": {
+          "FIN_RISK": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 9,
+            "tp": 0,
+            "fp": 0,
+            "fn": 9,
+            "predicted": 0,
+            "recall_ci95_wilson": [
+              0.0,
+              0.299145051727044
+            ],
+            "pr_auc": 0.3256043956043957
+          },
+          "TECH_RISK": {
+            "precision": 0.9375,
+            "recall": 0.3629032258064516,
+            "f1": 0.5232558139534884,
+            "support": 124,
+            "tp": 45,
+            "fp": 3,
+            "fn": 79,
+            "predicted": 48,
+            "recall_ci95_wilson": [
+              0.2835701412456318,
+              0.4504754469577236
+            ],
+            "pr_auc": 0.8585252339956096
+          },
+          "UI_SERVICE": {
+            "precision": 0.3409090909090909,
+            "recall": 0.7627118644067796,
+            "f1": 0.4712041884816754,
+            "support": 59,
+            "tp": 45,
+            "fp": 87,
+            "fn": 14,
+            "predicted": 132,
+            "recall_ci95_wilson": [
+              0.6402510918921841,
+              0.85305381464344
+            ],
+            "pr_auc": 0.42717069046789646
+          },
+          "POSITIVE": {
+            "precision": 0.8666666666666667,
+            "recall": 0.9629629629629629,
+            "f1": 0.9122807017543859,
+            "support": 108,
+            "tp": 104,
+            "fp": 16,
+            "fn": 4,
+            "predicted": 120,
+            "recall_ci95_wilson": [
+              0.9086183558042252,
+              0.9855044587607736
+            ],
+            "pr_auc": 0.9798931064946436
+          }
+        },
+        "confusion_matrix": {
+          "rows": "gold",
+          "cols": "predicted",
+          "labels": [
+            "FIN_RISK",
+            "TECH_RISK",
+            "UI_SERVICE",
+            "POSITIVE"
+          ],
+          "matrix": [
+            [
+              0,
+              1,
+              8,
+              0
+            ],
+            [
+              0,
+              45,
+              75,
+              4
+            ],
+            [
+              0,
+              2,
+              45,
+              12
+            ],
+            [
+              0,
+              0,
+              4,
+              104
+            ]
+          ]
+        }
+      },
+      "bootstrap": {
+        "macro_f1": {
+          "ci95": [
+            0.4425631734713509,
+            0.5105577322917101
+          ],
+          "se": 0.01762743950380293
+        },
+        "weighted_f1": {
+          "ci95": [
+            0.5910905858050718,
+            0.6838707385923817
+          ],
+          "se": 0.023917460728733797
+        },
+        "accuracy": {
+          "ci95": [
+            0.6066666666666667,
+            0.69
+          ],
+          "se": 0.02120042615562931
+        },
+        "fin_risk_recall": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "se": 0.0
+        },
+        "fin_risk_f1": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "se": 0.0
+        }
+      },
+      "silver": {
+        "macro_f1": 0.695531838628114,
+        "fin_risk_recall": 0.22113022113022113,
+        "source": "artifacts/step4c_dp_sgd_report.json split_stratified val (argmax)"
+      },
+      "silver_to_gold_delta_macro_f1": -0.21884666258072655,
+      "sector": {
+        "slices": {
+          "Government": {
+            "n": 221,
+            "fin_risk_support": 5,
+            "classes_present": [
+              "FIN_RISK",
+              "TECH_RISK",
+              "UI_SERVICE",
+              "POSITIVE"
+            ],
+            "macro_f1": 0.4682384440743059,
+            "weighted_f1": 0.6182295973849659,
+            "accuracy": 0.6334841628959276,
+            "fin_risk_recall": 0.0,
+            "fin_risk_tp": 0,
+            "fin_risk_recall_ci95_wilson": [
+              0.0,
+              0.43448246865939283
+            ]
+          },
+          "Private": {
+            "n": 79,
+            "fin_risk_support": 4,
+            "classes_present": [
+              "FIN_RISK",
+              "TECH_RISK",
+              "UI_SERVICE",
+              "POSITIVE"
+            ],
+            "macro_f1": 0.49181042609351433,
+            "weighted_f1": 0.6923076923076923,
+            "accuracy": 0.6835443037974683,
+            "fin_risk_recall": 0.0,
+            "fin_risk_tp": 0,
+            "fin_risk_recall_ci95_wilson": [
+              0.0,
+              0.4898908403969213
+            ]
+          }
+        },
+        "gap": {
+          "government_minus_private": -0.023571982019208404,
+          "absolute": 0.023571982019208404,
+          "government_minus_private_ci95_bootstrap": [
+            -0.11350770287402698,
+            0.05972684878790351
+          ]
+        }
+      }
+    },
+    "indic_sbert_dp_eps3_balanced_f2thr": {
+      "display_name": "Indic-SBERT head (DP) + F2 threshold",
+      "family": "indic_sbert_head",
+      "private": true,
+      "target_epsilon": 3.0,
+      "epsilon_spent": 3.006769195780749,
+      "decision_rule": "p(FIN_RISK) >= t else argmax of rest (Step 4D, F2)",
+      "fin_threshold": 0.016796551644802094,
+      "checkpoint": "data/models/indic_sbert_dp_eps3_balanced.pt",
+      "gold": {
+        "n": 300,
+        "macro_f1": 0.5591060985797827,
+        "weighted_f1": 0.6447813979392927,
+        "accuracy": 0.65,
+        "cohen_kappa": 0.504054160434543,
+        "per_class": {
+          "FIN_RISK": {
+            "precision": 0.6666666666666666,
+            "recall": 0.2222222222222222,
+            "f1": 0.3333333333333333,
+            "support": 9,
+            "tp": 2,
+            "fp": 1,
+            "fn": 7,
+            "predicted": 3,
+            "recall_ci95_wilson": [
+              0.06322510654056959,
+              0.5474110333077882
+            ],
+            "pr_auc": 0.3256043956043957
+          },
+          "TECH_RISK": {
+            "precision": 0.9361702127659575,
+            "recall": 0.3548387096774194,
+            "f1": 0.5146198830409356,
+            "support": 124,
+            "tp": 44,
+            "fp": 3,
+            "fn": 80,
+            "predicted": 47,
+            "recall_ci95_wilson": [
+              0.2761463963739704,
+              0.4422548146648766
+            ],
+            "pr_auc": 0.8585252339956096
+          },
+          "UI_SERVICE": {
+            "precision": 0.34615384615384615,
+            "recall": 0.7627118644067796,
+            "f1": 0.47619047619047616,
+            "support": 59,
+            "tp": 45,
+            "fp": 85,
+            "fn": 14,
+            "predicted": 130,
+            "recall_ci95_wilson": [
+              0.6402510918921841,
+              0.85305381464344
+            ],
+            "pr_auc": 0.42717069046789646
+          },
+          "POSITIVE": {
+            "precision": 0.8666666666666667,
+            "recall": 0.9629629629629629,
+            "f1": 0.9122807017543859,
+            "support": 108,
+            "tp": 104,
+            "fp": 16,
+            "fn": 4,
+            "predicted": 120,
+            "recall_ci95_wilson": [
+              0.9086183558042252,
+              0.9855044587607736
+            ],
+            "pr_auc": 0.9798931064946436
+          }
+        },
+        "confusion_matrix": {
+          "rows": "gold",
+          "cols": "predicted",
+          "labels": [
+            "FIN_RISK",
+            "TECH_RISK",
+            "UI_SERVICE",
+            "POSITIVE"
+          ],
+          "matrix": [
+            [
+              2,
+              1,
+              6,
+              0
+            ],
+            [
+              1,
+              44,
+              75,
+              4
+            ],
+            [
+              0,
+              2,
+              45,
+              12
+            ],
+            [
+              0,
+              0,
+              4,
+              104
+            ]
+          ]
+        }
+      },
+      "bootstrap": {
+        "macro_f1": {
+          "ci95": [
+            0.464788763464673,
+            0.6469345170894352
+          ],
+          "se": 0.04804517288042915
+        },
+        "weighted_f1": {
+          "ci95": [
+            0.5963595227401743,
+            0.6929273414332366
+          ],
+          "se": 0.024534496706377747
+        },
+        "accuracy": {
+          "ci95": [
+            0.61,
+            0.6933333333333334
+          ],
+          "se": 0.02133383799870211
+        },
+        "fin_risk_recall": {
+          "ci95": [
+            0.0,
+            0.5555555555555556
+          ],
+          "se": 0.14405953009064806
+        },
+        "fin_risk_f1": {
+          "ci95": [
+            0.0,
+            0.6666666666666666
+          ],
+          "se": 0.1798112014326674
+        }
+      },
+      "silver": {
+        "macro_f1": 0.7083178548890692,
+        "fin_risk_recall": 0.5566502463054187,
+        "source": "artifacts/step4d_posthoc_calibration_report.json holdout half, F2 threshold selected on calibration half"
+      },
+      "silver_to_gold_delta_macro_f1": -0.14921175630928651,
+      "sector": {
+        "slices": {
+          "Government": {
+            "n": 221,
+            "fin_risk_support": 5,
+            "classes_present": [
+              "FIN_RISK",
+              "TECH_RISK",
+              "UI_SERVICE",
+              "POSITIVE"
+            ],
+            "macro_f1": 0.5373394366630516,
+            "weighted_f1": 0.6203186392407938,
+            "accuracy": 0.6334841628959276,
+            "fin_risk_recall": 0.2,
+            "fin_risk_tp": 1,
+            "fin_risk_recall_ci95_wilson": [
+              0.03622410822563066,
+              0.6244653729700049
+            ]
+          },
+          "Private": {
+            "n": 79,
+            "fin_risk_support": 4,
+            "classes_present": [
+              "FIN_RISK",
+              "TECH_RISK",
+              "UI_SERVICE",
+              "POSITIVE"
+            ],
+            "macro_f1": 0.5945094814241486,
+            "weighted_f1": 0.7137908061292472,
+            "accuracy": 0.6962025316455697,
+            "fin_risk_recall": 0.25,
+            "fin_risk_tp": 1,
+            "fin_risk_recall_ci95_wilson": [
+              0.04558726029536886,
+              0.6993581599030918
+            ]
+          }
+        },
+        "gap": {
+          "government_minus_private": -0.057170044761096994,
+          "absolute": 0.057170044761096994,
+          "government_minus_private_ci95_bootstrap": [
+            -0.24697900336115436,
+            0.15092537731839
+          ]
+        }
+      }
+    },
+    "indic_sbert_dp_eps1_balanced": {
+      "display_name": "Indic-SBERT head (DP)",
+      "family": "indic_sbert_head",
+      "private": true,
+      "target_epsilon": 1.0,
+      "epsilon_spent": 0.995314132816056,
+      "decision_rule": "argmax",
+      "fin_threshold": null,
+      "checkpoint": "data/models/indic_sbert_dp_eps1_balanced.pt",
+      "gold": {
+        "n": 300,
+        "macro_f1": 0.4645003912614698,
+        "weighted_f1": 0.6222297169339392,
+        "accuracy": 0.6333333333333333,
+        "cohen_kappa": 0.4794706374118649,
+        "per_class": {
+          "FIN_RISK": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 9,
+            "tp": 0,
+            "fp": 0,
+            "fn": 9,
+            "predicted": 0,
+            "recall_ci95_wilson": [
+              0.0,
+              0.299145051727044
+            ],
+            "pr_auc": 0.3272926982089369
+          },
+          "TECH_RISK": {
+            "precision": 0.9333333333333333,
+            "recall": 0.3387096774193548,
+            "f1": 0.4970414201183432,
+            "support": 124,
+            "tp": 42,
+            "fp": 3,
+            "fn": 82,
+            "predicted": 45,
+            "recall_ci95_wilson": [
+              0.26137386259261075,
+              0.42573859411721915
+            ],
+            "pr_auc": 0.8614465601877275
+          },
+          "UI_SERVICE": {
+            "precision": 0.3233082706766917,
+            "recall": 0.7288135593220338,
+            "f1": 0.4479166666666667,
+            "support": 59,
+            "tp": 43,
+            "fp": 90,
+            "fn": 16,
+            "predicted": 133,
+            "recall_ci95_wilson": [
+              0.6040223692837222,
+              0.8256302912473051
+            ],
+            "pr_auc": 0.4134957868171445
+          },
+          "POSITIVE": {
+            "precision": 0.860655737704918,
+            "recall": 0.9722222222222222,
+            "f1": 0.9130434782608695,
+            "support": 108,
+            "tp": 105,
+            "fp": 17,
+            "fn": 3,
+            "predicted": 122,
+            "recall_ci95_wilson": [
+              0.9214966106817739,
+              0.9905086601745252
+            ],
+            "pr_auc": 0.9804940063686909
+          }
+        },
+        "confusion_matrix": {
+          "rows": "gold",
+          "cols": "predicted",
+          "labels": [
+            "FIN_RISK",
+            "TECH_RISK",
+            "UI_SERVICE",
+            "POSITIVE"
+          ],
+          "matrix": [
+            [
+              0,
+              1,
+              8,
+              0
+            ],
+            [
+              0,
+              42,
+              79,
+              3
+            ],
+            [
+              0,
+              2,
+              43,
+              14
+            ],
+            [
+              0,
+              0,
+              3,
+              105
+            ]
+          ]
+        }
+      },
+      "bootstrap": {
+        "macro_f1": {
+          "ci95": [
+            0.4274066827582956,
+            0.4992175363455067
+          ],
+          "se": 0.01833412010589087
+        },
+        "weighted_f1": {
+          "ci95": [
+            0.5735280100877488,
+            0.6691407646942037
+          ],
+          "se": 0.024823083275728047
+        },
+        "accuracy": {
+          "ci95": [
+            0.59,
+            0.6766666666666666
+          ],
+          "se": 0.021628035939614855
+        },
+        "fin_risk_recall": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "se": 0.0
+        },
+        "fin_risk_f1": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "se": 0.0
+        }
+      },
+      "silver": {
+        "macro_f1": 0.6555044612963223,
+        "fin_risk_recall": 0.12285012285012285,
+        "source": "artifacts/step4c_dp_sgd_report.json split_stratified val (argmax)"
+      },
+      "silver_to_gold_delta_macro_f1": -0.19100407003485254,
+      "sector": {
+        "slices": {
+          "Government": {
+            "n": 221,
+            "fin_risk_support": 5,
+            "classes_present": [
+              "FIN_RISK",
+              "TECH_RISK",
+              "UI_SERVICE",
+              "POSITIVE"
+            ],
+            "macro_f1": 0.4596189393334929,
+            "weighted_f1": 0.6083160366135665,
+            "accuracy": 0.6244343891402715,
+            "fin_risk_recall": 0.0,
+            "fin_risk_tp": 0,
+            "fin_risk_recall_ci95_wilson": [
+              0.0,
+              0.43448246865939283
+            ]
+          },
+          "Private": {
+            "n": 79,
+            "fin_risk_support": 4,
+            "classes_present": [
+              "FIN_RISK",
+              "TECH_RISK",
+              "UI_SERVICE",
+              "POSITIVE"
+            ],
+            "macro_f1": 0.4724015368342459,
+            "weighted_f1": 0.6652279930187573,
+            "accuracy": 0.6582278481012658,
+            "fin_risk_recall": 0.0,
+            "fin_risk_tp": 0,
+            "fin_risk_recall_ci95_wilson": [
+              0.0,
+              0.4898908403969213
+            ]
+          }
+        },
+        "gap": {
+          "government_minus_private": -0.012782597500753001,
+          "absolute": 0.012782597500753001,
+          "government_minus_private_ci95_bootstrap": [
+            -0.09817850559038976,
+            0.06653184024241483
+          ]
+        }
+      }
+    },
+    "indic_sbert_dp_eps1_balanced_f2thr": {
+      "display_name": "Indic-SBERT head (DP) + F2 threshold",
+      "family": "indic_sbert_head",
+      "private": true,
+      "target_epsilon": 1.0,
+      "epsilon_spent": 0.995314132816056,
+      "decision_rule": "p(FIN_RISK) >= t else argmax of rest (Step 4D, F2)",
+      "fin_threshold": 0.017674604430794716,
+      "checkpoint": "data/models/indic_sbert_dp_eps1_balanced.pt",
+      "gold": {
+        "n": 300,
+        "macro_f1": 0.5083046695697504,
+        "weighted_f1": 0.6244477127950836,
+        "accuracy": 0.6333333333333333,
+        "cohen_kappa": 0.4808218747050125,
+        "per_class": {
+          "FIN_RISK": {
+            "precision": 0.5,
+            "recall": 0.1111111111111111,
+            "f1": 0.18181818181818182,
+            "support": 9,
+            "tp": 1,
+            "fp": 1,
+            "fn": 8,
+            "predicted": 2,
+            "recall_ci95_wilson": [
+              0.01989088741690992,
+              0.4349997083707909
+            ],
+            "pr_auc": 0.3272926982089369
+          },
+          "TECH_RISK": {
+            "precision": 0.9318181818181818,
+            "recall": 0.33064516129032256,
+            "f1": 0.4880952380952381,
+            "support": 124,
+            "tp": 41,
+            "fp": 3,
+            "fn": 83,
+            "predicted": 44,
+            "recall_ci95_wilson": [
+              0.25402587347493577,
+              0.4174422060703856
+            ],
+            "pr_auc": 0.8614465601877275
+          },
+          "UI_SERVICE": {
+            "precision": 0.32575757575757575,
+            "recall": 0.7288135593220338,
+            "f1": 0.450261780104712,
+            "support": 59,
+            "tp": 43,
+            "fp": 89,
+            "fn": 16,
+            "predicted": 132,
+            "recall_ci95_wilson": [
+              0.6040223692837222,
+              0.8256302912473051
+            ],
+            "pr_auc": 0.4134957868171445
+          },
+          "POSITIVE": {
+            "precision": 0.860655737704918,
+            "recall": 0.9722222222222222,
+            "f1": 0.9130434782608695,
+            "support": 108,
+            "tp": 105,
+            "fp": 17,
+            "fn": 3,
+            "predicted": 122,
+            "recall_ci95_wilson": [
+              0.9214966106817739,
+              0.9905086601745252
+            ],
+            "pr_auc": 0.9804940063686909
+          }
+        },
+        "confusion_matrix": {
+          "rows": "gold",
+          "cols": "predicted",
+          "labels": [
+            "FIN_RISK",
+            "TECH_RISK",
+            "UI_SERVICE",
+            "POSITIVE"
+          ],
+          "matrix": [
+            [
+              1,
+              1,
+              7,
+              0
+            ],
+            [
+              1,
+              41,
+              79,
+              3
+            ],
+            [
+              0,
+              2,
+              43,
+              14
+            ],
+            [
+              0,
+              0,
+              3,
+              105
+            ]
+          ]
+        }
+      },
+      "bootstrap": {
+        "macro_f1": {
+          "ci95": [
+            0.43519991121372903,
+            0.5963234178837397
+          ],
+          "se": 0.043752504500862974
+        },
+        "weighted_f1": {
+          "ci95": [
+            0.5725767077382341,
+            0.6730421748743313
+          ],
+          "se": 0.025516913268809872
+        },
+        "accuracy": {
+          "ci95": [
+            0.59,
+            0.6766666666666666
+          ],
+          "se": 0.021789269658992066
+        },
+        "fin_risk_recall": {
+          "ci95": [
+            0.0,
+            0.3333333333333333
+          ],
+          "se": 0.10943000293715967
+        },
+        "fin_risk_f1": {
+          "ci95": [
+            0.0,
+            0.5
+          ],
+          "se": 0.15663282710027715
+        }
+      },
+      "silver": {
+        "macro_f1": 0.7001771053127617,
+        "fin_risk_recall": 0.5615763546798029,
+        "source": "artifacts/step4d_posthoc_calibration_report.json holdout half, F2 threshold selected on calibration half"
+      },
+      "silver_to_gold_delta_macro_f1": -0.19187243574301127,
+      "sector": {
+        "slices": {
+          "Government": {
+            "n": 221,
+            "fin_risk_support": 5,
+            "classes_present": [
+              "FIN_RISK",
+              "TECH_RISK",
+              "UI_SERVICE",
+              "POSITIVE"
+            ],
+            "macro_f1": 0.5286338631838278,
+            "weighted_f1": 0.6102890591988854,
+            "accuracy": 0.6244343891402715,
+            "fin_risk_recall": 0.2,
+            "fin_risk_tp": 1,
+            "fin_risk_recall_ci95_wilson": [
+              0.03622410822563066,
+              0.6244653729700049
+            ]
+          },
+          "Private": {
+            "n": 79,
+            "fin_risk_support": 4,
+            "classes_present": [
+              "FIN_RISK",
+              "TECH_RISK",
+              "UI_SERVICE",
+              "POSITIVE"
+            ],
+            "macro_f1": 0.4724015368342459,
+            "weighted_f1": 0.6652279930187573,
+            "accuracy": 0.6582278481012658,
+            "fin_risk_recall": 0.0,
+            "fin_risk_tp": 0,
+            "fin_risk_recall_ci95_wilson": [
+              0.0,
+              0.4898908403969213
+            ]
+          }
+        },
+        "gap": {
+          "government_minus_private": 0.05623232634958186,
+          "absolute": 0.05623232634958186,
+          "government_minus_private_ci95_bootstrap": [
+            -0.07958642308378477,
+            0.20410674568705875
+          ]
+        }
+      }
+    }
+  },
+  "significance_tests": [
+    {
+      "model": "weak_supervision_rules",
+      "baseline": "indic_sbert_nonprivate_balanced_f2thr",
+      "delta_macro_f1": -0.14280313295400948,
+      "delta_macro_f1_ci95": [
+        -0.23863007465752528,
+        -0.04544346707227058
+      ],
+      "p_bootstrap": 0.001998001998001998,
+      "mcnemar_b_baseline_only_correct": 30,
+      "mcnemar_c_model_only_correct": 12,
+      "p_mcnemar_exact": 0.007915897334896727,
+      "p_bootstrap_holm": 0.01998001998001998,
+      "p_mcnemar_exact_holm": 0.02374769200469018
+    },
+    {
+      "model": "logreg_clean_balanced",
+      "baseline": "indic_sbert_nonprivate_balanced_f2thr",
+      "delta_macro_f1": -0.14455320807388683,
+      "delta_macro_f1_ci95": [
+        -0.24166866027547737,
+        -0.046670531678478004
+      ],
+      "p_bootstrap": 0.001998001998001998,
+      "mcnemar_b_baseline_only_correct": 31,
+      "mcnemar_c_model_only_correct": 12,
+      "p_mcnemar_exact": 0.005401572654591291,
+      "p_bootstrap_holm": 0.01998001998001998,
+      "p_mcnemar_exact_holm": 0.021606290618365165
+    },
+    {
+      "model": "linearsvm_word_char_balanced",
+      "baseline": "indic_sbert_nonprivate_balanced_f2thr",
+      "delta_macro_f1": -0.13285293686034116,
+      "delta_macro_f1_ci95": [
+        -0.22935911895692154,
+        -0.03321889961781132
+      ],
+      "p_bootstrap": 0.003996003996003996,
+      "mcnemar_b_baseline_only_correct": 29,
+      "mcnemar_c_model_only_correct": 14,
+      "p_mcnemar_exact": 0.03153949735315109,
+      "p_bootstrap_holm": 0.01998001998001998,
+      "p_mcnemar_exact_holm": 0.06307899470630218
+    },
+    {
+      "model": "indic_sbert_nonprivate_balanced",
+      "baseline": "indic_sbert_nonprivate_balanced_f2thr",
+      "delta_macro_f1": -0.010120524636653694,
+      "delta_macro_f1_ci95": [
+        -0.03057040430773339,
+        0.0
+      ],
+      "p_bootstrap": 0.7352647352647352,
+      "mcnemar_b_baseline_only_correct": 0,
+      "mcnemar_c_model_only_correct": 0,
+      "p_mcnemar_exact": 1.0,
+      "p_bootstrap_holm": 0.7352647352647352,
+      "p_mcnemar_exact_holm": 1.0
+    },
+    {
+      "model": "indic_sbert_dp_eps8_balanced",
+      "baseline": "indic_sbert_nonprivate_balanced_f2thr",
+      "delta_macro_f1": -0.17112101833423243,
+      "delta_macro_f1_ci95": [
+        -0.26365449292976373,
+        -0.07557202781661942
+      ],
+      "p_bootstrap": 0.001998001998001998,
+      "mcnemar_b_baseline_only_correct": 34,
+      "mcnemar_c_model_only_correct": 7,
+      "p_mcnemar_exact": 2.532080361561384e-05,
+      "p_bootstrap_holm": 0.01998001998001998,
+      "p_mcnemar_exact_holm": 0.00015192482169368304
+    },
+    {
+      "model": "indic_sbert_dp_eps8_balanced_f2thr",
+      "baseline": "indic_sbert_nonprivate_balanced_f2thr",
+      "delta_macro_f1": -0.1325959319830592,
+      "delta_macro_f1_ci95": [
+        -0.22422560340047165,
+        -0.057611232169963146
+      ],
+      "p_bootstrap": 0.001998001998001998,
+      "mcnemar_b_baseline_only_correct": 33,
+      "mcnemar_c_model_only_correct": 7,
+      "p_mcnemar_exact": 4.2277022657799534e-05,
+      "p_bootstrap_holm": 0.01998001998001998,
+      "p_mcnemar_exact_holm": 0.00021138511328899767
+    },
+    {
+      "model": "indic_sbert_dp_eps3_balanced",
+      "baseline": "indic_sbert_nonprivate_balanced_f2thr",
+      "delta_macro_f1": -0.2223526628674211,
+      "delta_macro_f1_ci95": [
+        -0.2941006443693157,
+        -0.11349566523815627
+      ],
+      "p_bootstrap": 0.001998001998001998,
+      "mcnemar_b_baseline_only_correct": 37,
+      "mcnemar_c_model_only_correct": 7,
+      "p_mcnemar_exact": 5.299581744111492e-06,
+      "p_bootstrap_holm": 0.01998001998001998,
+      "p_mcnemar_exact_holm": 4.239665395289194e-05
+    },
+    {
+      "model": "indic_sbert_dp_eps3_balanced_f2thr",
+      "baseline": "indic_sbert_nonprivate_balanced_f2thr",
+      "delta_macro_f1": -0.13993174033502587,
+      "delta_macro_f1_ci95": [
+        -0.23080521360342604,
+        -0.06525735519677876
+      ],
+      "p_bootstrap": 0.001998001998001998,
+      "mcnemar_b_baseline_only_correct": 36,
+      "mcnemar_c_model_only_correct": 7,
+      "p_mcnemar_exact": 8.963039363152348e-06,
+      "p_bootstrap_holm": 0.01998001998001998,
+      "p_mcnemar_exact_holm": 6.274127554206643e-05
+    },
+    {
+      "model": "indic_sbert_dp_eps1_balanced",
+      "baseline": "indic_sbert_nonprivate_balanced_f2thr",
+      "delta_macro_f1": -0.23453744765333873,
+      "delta_macro_f1_ci95": [
+        -0.3076676701427274,
+        -0.127089805331062
+      ],
+      "p_bootstrap": 0.001998001998001998,
+      "mcnemar_b_baseline_only_correct": 40,
+      "mcnemar_c_model_only_correct": 6,
+      "p_mcnemar_exact": 3.1028037028590916e-07,
+      "p_bootstrap_holm": 0.01998001998001998,
+      "p_mcnemar_exact_holm": 3.1028037028590916e-06
+    },
+    {
+      "model": "indic_sbert_dp_eps1_balanced_f2thr",
+      "baseline": "indic_sbert_nonprivate_balanced_f2thr",
+      "delta_macro_f1": -0.19073316934505813,
+      "delta_macro_f1_ci95": [
+        -0.2826625038913096,
+        -0.09501261722518067
+      ],
+      "p_bootstrap": 0.001998001998001998,
+      "mcnemar_b_baseline_only_correct": 40,
+      "mcnemar_c_model_only_correct": 6,
+      "p_mcnemar_exact": 3.1028037028590916e-07,
+      "p_bootstrap_holm": 0.01998001998001998,
+      "p_mcnemar_exact_holm": 3.1028037028590916e-06
+    }
+  ],
+  "error_analysis": {
+    "weak_supervision_rules": {
+      "dir": "artifacts/step5b_error_analysis/weak_supervision_rules",
+      "misclassified": 94,
+      "fin_risk_fn": 8,
+      "fin_risk_fp": 0
+    },
+    "logreg_clean_balanced": {
+      "dir": "artifacts/step5b_error_analysis/logreg_clean_balanced",
+      "misclassified": 95,
+      "fin_risk_fn": 8,
+      "fin_risk_fp": 0
+    },
+    "linearsvm_word_char_balanced": {
+      "dir": "artifacts/step5b_error_analysis/linearsvm_word_char_balanced",
+      "misclassified": 91,
+      "fin_risk_fn": 8,
+      "fin_risk_fp": 0
+    },
+    "indic_sbert_nonprivate_balanced": {
+      "dir": "artifacts/step5b_error_analysis/indic_sbert_nonprivate_balanced",
+      "misclassified": 76,
+      "fin_risk_fn": 5,
+      "fin_risk_fp": 1
+    },
+    "indic_sbert_nonprivate_balanced_f2thr": {
+      "dir": "artifacts/step5b_error_analysis/indic_sbert_nonprivate_balanced_f2thr",
+      "misclassified": 76,
+      "fin_risk_fn": 5,
+      "fin_risk_fp": 0
+    },
+    "indic_sbert_dp_eps8_balanced": {
+      "dir": "artifacts/step5b_error_analysis/indic_sbert_dp_eps8_balanced",
+      "misclassified": 103,
+      "fin_risk_fn": 8,
+      "fin_risk_fp": 1
+    },
+    "indic_sbert_dp_eps8_balanced_f2thr": {
+      "dir": "artifacts/step5b_error_analysis/indic_sbert_dp_eps8_balanced_f2thr",
+      "misclassified": 102,
+      "fin_risk_fn": 7,
+      "fin_risk_fp": 1
+    },
+    "indic_sbert_dp_eps3_balanced": {
+      "dir": "artifacts/step5b_error_analysis/indic_sbert_dp_eps3_balanced",
+      "misclassified": 106,
+      "fin_risk_fn": 9,
+      "fin_risk_fp": 0
+    },
+    "indic_sbert_dp_eps3_balanced_f2thr": {
+      "dir": "artifacts/step5b_error_analysis/indic_sbert_dp_eps3_balanced_f2thr",
+      "misclassified": 105,
+      "fin_risk_fn": 7,
+      "fin_risk_fp": 1
+    },
+    "indic_sbert_dp_eps1_balanced": {
+      "dir": "artifacts/step5b_error_analysis/indic_sbert_dp_eps1_balanced",
+      "misclassified": 110,
+      "fin_risk_fn": 9,
+      "fin_risk_fp": 0
+    },
+    "indic_sbert_dp_eps1_balanced_f2thr": {
+      "dir": "artifacts/step5b_error_analysis/indic_sbert_dp_eps1_balanced_f2thr",
+      "misclassified": 110,
+      "fin_risk_fn": 8,
+      "fin_risk_fp": 1
+    }
+  },
+  "outputs": [
+    "artifacts/step5b_gold_evaluation.json",
+    "artifacts/step5b_latex_table.tex",
+    "artifacts/step5b_leaderboard.csv",
+    "artifacts/step5b_per_class_metrics.csv",
+    "artifacts/step5b_sector_breakdown.csv",
+    "artifacts/step5b_significance_tests.csv"
+  ]
+}

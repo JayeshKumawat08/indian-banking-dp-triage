@@ -1,0 +1,28 @@
+\begin{table*}[!t]
+\centering
+\caption{Evaluation on the human-verified Gold Test Set ($n=300$; FIN\_RISK $n=9$). Brackets: 95\% stratified bootstrap CI (1000 resamples) for Macro-F1 and Wilson 95\% CI for FIN\_RISK recall. $\Delta$: Gold minus silver Macro-F1. $p$: two-sided paired bootstrap and exact McNemar tests against Indic-SBERT head (non-private) + F2 threshold.}
+\label{tab:gold_eval}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llcccccccc}
+\toprule
+Model & $\varepsilon$ & Silver M-F1 & Gold M-F1 [95\% CI] & $\Delta$ & Acc. & FIN\_RISK Rec. [Wilson] & $|$Gov$-$Pvt$|$ & $p_{\mathrm{boot}}$ & $p_{\mathrm{McN}}$ \\
+\midrule
+Weak-supervision rules (silver) & -- & -- & 0.556 [0.479, 0.648] & -- & 0.687 & 0.111 (1/9) [0.020, 0.435] & 0.039 & 0.002 & 0.008 \\
+\midrule
+TF-IDF word+char + LinearSVM & -- & 0.906 & 0.566 [0.490, 0.660] & -0.340 & 0.697 & 0.111 (1/9) [0.020, 0.435] & 0.089 & 0.004 & 0.032 \\
+TF-IDF word + LogReg & -- & 0.897 & 0.554 [0.478, 0.647] & -0.343 & 0.683 & 0.111 (1/9) [0.020, 0.435] & 0.055 & 0.002 & 0.005 \\
+\midrule
+Indic-SBERT head (non-private) & $\infty$ & 0.696 & 0.689 [0.591, 0.764] & -0.007 & 0.747 & 0.444 (4/9) [0.189, 0.733] & 0.069 & 0.735 & 1.000 \\
+Indic-SBERT head (DP) & 8 & 0.714 & 0.528 [0.455, 0.615] & -0.186 & 0.657 & 0.111 (1/9) [0.020, 0.435] & 0.056 & 0.002 & $<$0.001 \\
+Indic-SBERT head (DP) & 3 & 0.696 & 0.477 [0.443, 0.511] & -0.219 & 0.647 & 0.000 (0/9) [0.000, 0.299] & 0.024 & 0.002 & $<$0.001 \\
+Indic-SBERT head (DP) & 1 & 0.656 & 0.465 [0.427, 0.499] & -0.191 & 0.633 & 0.000 (0/9) [0.000, 0.299] & 0.013 & 0.002 & $<$0.001 \\
+\midrule
+Indic-SBERT head (non-private) + F2 threshold$^{\dagger}$ & $\infty$ & 0.741 & \textbf{0.699} [0.595, 0.770] & -0.042 & 0.747 & 0.444 (4/9) [0.189, 0.733] & 0.052 & -- & -- \\
+Indic-SBERT head (DP) + F2 threshold & 8 & 0.718 & 0.566 [0.472, 0.656] & -0.151 & 0.660 & 0.222 (2/9) [0.063, 0.547] & 0.047 & 0.002 & $<$0.001 \\
+Indic-SBERT head (DP) + F2 threshold & 3 & 0.708 & 0.559 [0.465, 0.647] & -0.149 & 0.650 & 0.222 (2/9) [0.063, 0.547] & 0.057 & 0.002 & $<$0.001 \\
+Indic-SBERT head (DP) + F2 threshold & 1 & 0.700 & 0.508 [0.435, 0.596] & -0.192 & 0.633 & 0.111 (1/9) [0.020, 0.435] & 0.056 & 0.002 & $<$0.001 \\
+\bottomrule
+\multicolumn{10}{l}{$^{\dagger}$Baseline for significance tests. Silver M-F1 is the stratified weak-label validation score from training time.} \\
+\end{tabular}
+\end{table*}
